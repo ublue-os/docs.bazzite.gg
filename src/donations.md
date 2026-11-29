@@ -82,7 +82,7 @@ Enjoy using Bazzite and want to help sustain its development? Consider sponsorin
 {{ contributor("Alex Shek", "ykshek", "Bazzite Portal, UX enhancements, advanced features & translations") }}
 {{ contributor("Crono", "EPOCHvoyager", "Significant testing", "https://github.com/sponsors/EPOCHvoyager") }}
 {{ contributor("Ted O'Hayer", "tedohayer", "CI, Build Scripting, Support") }}
-{{ contributor("Timothy Smalls", "Smalls1652", "Build Scripting, Bug Fixes, Support") }}
+{{ contributor("Timothy Small", "Smalls1652", "Build Scripting, Bug Fixes, Support") }}
 
 </div>
 
