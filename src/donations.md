@@ -72,6 +72,7 @@ Enjoy using Bazzite and want to help sustain its development? Consider sponsorin
 {{ contributor("Zeglius", "Zeglius", "Scripting, Documentation Maintenance, Live ISOs Maintainer", "https://github.com/sponsors/Zeglius") }}
 {{ contributor("CheckYourFax", "CheckYourFax", "Community Support, Issue Wrangling") }}
 {{ contributor("Valerie", "valerie-tar-gz", "Social Media Manager, Technical Support") }}
+{{ contributor("Zach Bach", "ZachrielForever", "Discord Community Manager, Technical Support") }}
 {{ contributor("Amélia", "ameliasvg", "Logo Designer") }}
 {{ contributor("Kurt Himebauch", "xXJSONDeruloXx", "ujust Extraordinaire. Decky wrangler. Framegen.") }}
 {{ contributor("Zacharias Xenakis", "Xarishark", "Bazzite Portal, UX enhancements, bug fixes & translations", "https://github.com/sponsors/Xarishark") }}
