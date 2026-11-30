@@ -16,6 +16,7 @@ title: Advanced Guides
 - [**Reset Forgotten User Password**](/Advanced/Reset_Forgotten_User_Password.md)
 - [**Using Swap for Additional Memory or Hibernation**](/Advanced/swapfile.md)
 - [**Show Detailed Init Logs During Boot**](/Advanced/plymouth_init.md)
+- [**Setting up Punktfunk on Bazzite**](/Advanced/Punktfunk.md)
 - [**Setting up Sunshine on Bazzite**](/Advanced/sunshine.md)
 - [**Enabling TRIM on LUKS-Encrypted Drives**](/Advanced/trim-on-luks.md)
 - [**How to Modify Initramfs and Dracut**](/Advanced/dracut-and-initramfs.md)
