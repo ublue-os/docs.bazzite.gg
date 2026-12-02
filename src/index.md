@@ -6,6 +6,8 @@ hide:
 
 # Getting Started
 
+New to Bazzite? Learn [why you might choose Bazzite][why_bazzite] and what makes it different.
+
 <div class="grid cards _bz" markdown>
 
 - [:material-harddisk: **Installing Bazzite**](General/Installation_Guide/index.md){ style="font-size: 1.1rem" }
@@ -110,3 +112,4 @@ hide:
 [otherhand]: Handheld_and_HTPC_edition/Handheld_Wiki/Other_Handhelds.md
 [customimage]: Advanced/creating_custom_image.md
 [containers]: Installing_and_Managing_Software/Containers.md
+[why_bazzite]: General/why-choose-bazzite.md
