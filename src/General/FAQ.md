@@ -170,7 +170,7 @@ You may be able to use the open-source `nouveau` driver on a standard image, but
 
 !!! info
 
-    NVIDIA introduced initial Wayland support in the 495 driver series, while Kepler support ended with the 470 series. Bazzite does not ship a legacy X11 desktop session. A distribution such as Linux Mint or Debian may be a better fit if you need to use older graphics hardware.
+    NVIDIA introduced initial Wayland support in the 495 driver series, while Kepler support ended with the 470 series. Bazzite does not ship a legacy X11 desktop session. If your graphics hardware requires an X11 session or legacy graphics drivers that Bazzite does not provide, a distribution that still supports your hardware may be a better fit.
 
 #### What if I change hardware?
 
