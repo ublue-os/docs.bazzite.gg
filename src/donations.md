@@ -125,6 +125,7 @@ Enjoy using Bazzite and want to help sustain its development? Consider sponsorin
 {{ contributor("Alex Banna", "abanna", "Prototyping") }}
 {{ contributor("Tony", "cyrv6737", "Pilot") }}
 {{ contributor("Brian Ketelsen", "bketelsen", "Tooling Expert") }}
+{{ contributor("Robert French", "rfrench3", "Creator of Bazzite Updater") }}
 
 </div>
 
