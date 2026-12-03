@@ -6,7 +6,7 @@ title: Frequently Asked Questions
 
 Considering Bazzite or getting started with Linux for the first time? We've put together answers to some common questions, along with answers to more specific questions that may come up once you're using Bazzite.
 
-If you're still deciding whether Bazzite is right for you, start with [Why Choose Bazzite?](why-chose-bazzite.md).
+If you're still deciding whether Bazzite is right for you, start with [Why Choose Bazzite?](why-choose-bazzite.md).
 
 ## Getting to Know Bazzite
 
