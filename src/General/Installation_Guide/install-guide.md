@@ -23,7 +23,7 @@ https://www.youtube.com/watch?v=lBqbk6Z8HrQ
 - One of the following programs to flash/boot the ISO:
   - **Fedora Media Writer (recommended)** ([Windows/macOS](https://github.com/FedoraQt/MediaWriter/releases), [Linux](https://flathub.org/en/apps/org.fedoraproject.MediaWriter))
   - **Rufus** ([Windows](https://rufus.ie/))
-  - **Ventoy** ([Windows, Linux](https://www.ventoy.net/)) (note: Ventoy needs [**extra steps for Secure Boot Support to work**](https://www.ventoy.net/en/doc_secure.html))
+  - **Ventoy** ([Windows, Linux](https://www.ventoy.net/)) (note: use [**Ventoy 1.1.18 or newer**](https://github.com/ventoy/Ventoy/releases); older versions fail to boot Fedora 45-based ISOs. Ventoy also needs [**extra steps for Secure Boot Support to work**](https://www.ventoy.net/en/doc_secure.html))
 - A physical wired keyboard is **recommended** and **required for devices without a touchscreen**.
   - An on-screen keyboard exists for scenarios where you do not have a physical USB keyboard.
     - A touchscreen display or a mouse is required to navigate the installer properly.
