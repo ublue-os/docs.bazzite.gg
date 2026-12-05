@@ -322,6 +322,7 @@ nav:
       - "Alternative Installation Method": General/Installation_Guide/alternate-install-guide.md
   - General:
       - "General Guides": General/index.md
+      - "Why Choose Bazzite?": General/why-choose-bazzite.md
       - "Dictionary and Terminology": General/terms.md
       - "Comparison of Bazzite and Fedora Atomic Desktop": General/Fedora_Atomic_Comparison.md
       - "SteamOS Comparison": "General/SteamOS_Comparison.md"
