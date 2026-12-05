@@ -4,6 +4,7 @@ title: General Guides
 
 # General Guides
 
+- [**Why Choose Bazzite?**](/General/why-choose-bazzite.md)
 - [**Dictionary & Terminology**](/General/terms.md)
 - [**Comparison of Bazzite and Fedora Atomic Desktop**](/General/Fedora_Atomic_Comparison.md)
 - [**SteamOS Comparison**](/General/SteamOS_Comparison.md)
