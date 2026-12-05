@@ -74,6 +74,8 @@ hooks:
 plugins:
   - privacy
   - i18n:
+      # Build only one language for faster local previews, e.g. DOCS_LOCALE=en (see `just serve_fast`)
+      build_only_locale: !ENV [DOCS_LOCALE, null]
       languages:
         - locale: fr
           name: French
