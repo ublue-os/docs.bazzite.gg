@@ -215,9 +215,30 @@ ujust configure-waydroid
 
 Then `Select GPU for Waydroid` which will give the option on what GPU to utilize for Waydroid to fix graphical corruptions.
 
+!!! warning "This does not apply to NVIDIA images"
+
+    On Bazzite's NVIDIA images this option leaves Waydroid on a black screen: it only rebinds one GPU render node inside the container and never configures the `waydroid-nvidia` graphics stack. Current images hide it there. Use [NVIDIA GPUs](#nvidia-gpus) instead — and if you already ran it, restore the state with `sudo waydroid upgrade -o` followed by `sudo waydroid-nvidia-setup`.
+
 ### NVIDIA GPUs
 
-Bazzite's NVIDIA images ship `waydroid-nvidia` instead of stock Waydroid. It replaces the graphics stack so Android renders on the NVIDIA GPU, and it has three driver modes:
+Bazzite's NVIDIA images ship `waydroid-nvidia` instead of stock Waydroid. It replaces the graphics stack so Android renders on the NVIDIA GPU and, from `waydroid-nvidia` 0.2.0, it has three driver modes.
+
+!!! note "Package version"
+
+    The three modes and the `--mode` / `-s` / `--restore-official-vendor` options were added in `waydroid-nvidia` **0.2.0**. Bazzite 45 images ship **0.1.2** from Terra's `terra-extras` repository: one graphics stack (Venus + ANGLE), and a setup that accepts only `--refresh <hz>` — `--mode` there fails with `unknown argument: --mode`. Check yours with `rpm -q waydroid-nvidia`.
+
+**On `waydroid-nvidia` 0.1.2 (what Bazzite 45 ships today)**
+
+```bash
+sudo systemctl stop waydroid-container
+sudo waydroid init -s GAPPS   # skip if Waydroid is already initialized; drop -s for VANILLA
+sudo waydroid-nvidia-setup    # add --refresh <hz> if the display refresh rate is wrong
+waydroid session start
+```
+
+Newer images run that setup for you during `ujust configure-waydroid` → `Initialize Waydroid`; if yours does not, run `sudo waydroid-nvidia-setup` once after initializing. The Venus stack needs NVIDIA's **open kernel modules**, which the `bazzite-nvidia-open` images ship.
+
+Pick a mode on 0.2.0 and newer:
 
 | Mode | How it works | When to use |
 | :--- | :--- | :--- |
@@ -274,7 +295,7 @@ sudo waydroid-nvidia-setup --mode nvidia-prolapse -s GAPPS
     systemctl --user restart wd-venus
     ```
 
-    Use the exact file name (`nvidia_icd.x86_64.json`); a wrong path leaves the render server with no driver and it restart-loops. `nvidia-prolapse` is not affected by this.
+    Use the exact file name (`nvidia_icd.x86_64.json`); a wrong path leaves the render server with no driver and it restart-loops. `nvidia-prolapse` is not affected by this, but every host that runs `venus` needs it — including 0.1.2, where `venus` is the only mode.
 
 !!! note "Android versions"
 
