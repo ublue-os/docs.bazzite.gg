@@ -80,6 +80,8 @@ To run the MkDocs dev-server to preview the Bazzite documentation, run this:
 just mkdocs serve
 ```
 
+For faster rebuilds while editing, you can preview a single language with `just serve_fast` (English) or `just serve_fast <locale>`, using a locale code from `mkdocs.yml`. Other languages and the language switcher won't work in this mode.
+
 You will need other tools as well, like:
 
 - A markdown compatible code editor (ex.: **Visual Studio Code**)

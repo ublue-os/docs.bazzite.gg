@@ -23,6 +23,10 @@ mkdocs +ARGS="":
     rm -rf {{ MKDOCS_DIR }}/.cache/cmdrun
     DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib:/usr/local/homebrew/lib uv run mkdocs {{ ARGS }}
 
+# Faster preview of a single language (default: en), e.g. `just serve_fast fr`
+serve_fast LOCALE="en" *ARGS:
+    DOCS_LOCALE={{ LOCALE }} just mkdocs serve {{ ARGS }}
+
 mkdocs_clean:
     rm -rf {{ MKDOCS_DIR }}/.cache
 
