@@ -217,7 +217,7 @@ Then `Select GPU for Waydroid` which will give the option on what GPU to utilize
 
 !!! warning "This does not apply to NVIDIA images"
 
-    On Bazzite's NVIDIA images this option leaves Waydroid on a black screen: it only rebinds one GPU render node inside the container and never configures the `waydroid-nvidia` graphics stack. Current images hide it there. Use [NVIDIA GPUs](#nvidia-gpus) instead — and if you already ran it, restore the state with `sudo waydroid upgrade -o` followed by `sudo waydroid-nvidia-setup`.
+    On Bazzite's NVIDIA images this option leaves Waydroid on a black screen: it only rebinds one GPU render node inside the container and never configures the `waydroid-nvidia` graphics stack. Current images hide it there. The GPU selector in `waydroid-helper` (a separate app the Waydroid recipe can install) writes the same `drm_device` key in `waydroid.cfg`, so it breaks the stack the same way. Use [NVIDIA GPUs](#nvidia-gpus) instead — and if you already ran either, restore the state with `sudo waydroid upgrade -o` followed by `sudo waydroid-nvidia-setup`.
 
 ### NVIDIA GPUs
 
@@ -236,7 +236,11 @@ sudo waydroid-nvidia-setup    # add --refresh <hz> if the display refresh rate i
 waydroid session start
 ```
 
-Newer images run that setup for you during `ujust configure-waydroid` → `Initialize Waydroid`; if yours does not, run `sudo waydroid-nvidia-setup` once after initializing. The Venus stack needs NVIDIA's **open kernel modules**, which the `bazzite-nvidia-open` images ship.
+Newer images run that setup for you during `ujust configure-waydroid` → `Initialize Waydroid`; if yours does not, run `sudo waydroid-nvidia-setup` once after initializing. Re-run it whenever `waydroid-nvidia` itself updates: the upgrade from 0.1.2 to 0.2.0+ switches the driver mode and the vendor image, and Waydroid refuses to start until the setup runs again.
+
+!!! warning "0.1.2 cannot render on cards that need the closed driver module"
+
+    There is no mode selector in 0.1.2: the setup always installs the Venus stack, which needs NVIDIA's **open kernel modules** and driver **595.71+**. With the closed module it gets no DMA-BUF support and cannot present a single frame, and the 595 floor is above the last branch that supports older cards — 580 for Maxwell (GTX 750 / 900), Pascal (GTX 10) and Volta. So those cards end in a SurfaceFlinger black-screen loop, re-running `waydroid init` does not change that, and Bazzite's closed-module images (`bazzite-nvidia`, `bazzite-gnome-nvidia`) install this package too. The modes that work with the closed module (`nvidia-prolapse`, `glibc-shim`) need `waydroid-nvidia` 0.2.0 or newer.
 
 Pick a mode on 0.2.0 and newer:
 
@@ -260,7 +264,7 @@ sudo waydroid-nvidia-setup --mode nvidia-prolapse -s GAPPS
 
 !!! note "Open kernel modules"
 
-    These modes need NVIDIA's **open kernel modules**. The `bazzite-nvidia-open` images ship them; with the closed module only `glibc-shim` is a viable option. NVIDIA stopped shipping the closed module for Turing and newer from driver 615.
+    Only `venus` needs NVIDIA's **open kernel modules** — with the closed module it has no DMA-BUF support and cannot present a frame. The `bazzite-nvidia-open` images ship the open modules; `nvidia-prolapse` and `glibc-shim` also run on the closed module (upstream tests both on the closed 580), and `glibc-shim` is the mode for a host whose own driver is NVIDIA's proprietary 550+ stack. NVIDIA stopped shipping the closed module for Turing and newer from driver 615.
 
 !!! warning "Run the setup with the container stopped"
 
