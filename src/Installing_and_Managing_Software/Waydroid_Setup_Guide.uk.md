@@ -215,9 +215,30 @@ ujust configure-waydroid
 
 Потім виберіть `Select GPU for Waydroid`: там можна вибрати відеокарту для Waydroid, щоб позбутися графічних артефактів.
 
+!!! warning "Це не стосується образів NVIDIA"
+
+    В образах Bazzite для NVIDIA цей пункт залишає Waydroid з чорним екраном: він лише переприв'язує один вузол рендерингу GPU всередині контейнера й не налаштовує графічний стек `waydroid-nvidia`. У поточних образах його приховано. Натомість скористайтеся розділом [Відеокарти NVIDIA](#nvidia-gpus) — а якщо ви вже це запускали, відновіть стан командами `sudo waydroid upgrade -o`, а потім `sudo waydroid-nvidia-setup`.
+
 ### Відеокарти NVIDIA { #nvidia-gpus }
 
-Образи Bazzite для NVIDIA постачаються з `waydroid-nvidia` замість звичайного Waydroid. Він замінює графічний стек, щоб графіку Android обробляла відеокарта NVIDIA, і має три режими драйвера:
+Образи Bazzite для NVIDIA постачаються з `waydroid-nvidia` замість звичайного Waydroid. Він замінює графічний стек, щоб графіку Android обробляла відеокарта NVIDIA, а починаючи з `waydroid-nvidia` 0.2.0 має три режими драйвера.
+
+!!! note "Версія пакета"
+
+    Три режими та параметри `--mode` / `-s` / `--restore-official-vendor` з'явилися у `waydroid-nvidia` **0.2.0**. Образи Bazzite 45 постачаються з **0.1.2** з репозиторію Terra `terra-extras`: один графічний стек (Venus + ANGLE) і налаштування, яке приймає лише `--refresh <hz>` — `--mode` там завершується помилкою `unknown argument: --mode`. Перевірте свою версію командою `rpm -q waydroid-nvidia`.
+
+**У `waydroid-nvidia` 0.1.2 (це те, що зараз постачається в Bazzite 45)**
+
+```bash
+sudo systemctl stop waydroid-container
+sudo waydroid init -s GAPPS   # пропустіть, якщо Waydroid уже ініціалізовано; без -s буде VANILLA
+sudo waydroid-nvidia-setup    # додайте --refresh <hz>, якщо частота оновлення екрана визначається неправильно
+waydroid session start
+```
+
+Новіші образи запускають ці налаштування за вас під час `ujust configure-waydroid` → `Initialize Waydroid`; якщо у вашому образі цього немає, виконайте `sudo waydroid-nvidia-setup` один раз після ініціалізації. Стеку Venus потрібні **відкриті модулі ядра** NVIDIA, які є в образах `bazzite-nvidia-open`.
+
+Виберіть режим у 0.2.0 і новіших:
 
 | Режим | Як працює | Коли використовувати |
 | :--- | :--- | :--- |
@@ -274,7 +295,7 @@ sudo waydroid-nvidia-setup --mode nvidia-prolapse -s GAPPS
     systemctl --user restart wd-venus
     ```
 
-    Вказуйте точну назву файлу (`nvidia_icd.x86_64.json`): з неправильним шляхом сервер рендерингу залишається без драйвера й постійно перезапускається. Режиму `nvidia-prolapse` це не стосується.
+    Вказуйте точну назву файлу (`nvidia_icd.x86_64.json`): з неправильним шляхом сервер рендерингу залишається без драйвера й постійно перезапускається. Режиму `nvidia-prolapse` це не стосується, але потрібно кожному хосту з `venus` — зокрема 0.1.2, де `venus` є єдиним режимом.
 
 !!! note "Версії Android"
 
