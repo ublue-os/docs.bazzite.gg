@@ -23,6 +23,10 @@
   padding: 30px;
 }
 
+.sl-card > p:first-of-type > a {
+  font-size: 1.375rem;
+}
+
 .sl-card > strong {
   display: block;
   font-size: 1.05rem;
@@ -72,10 +76,10 @@
  */
 .sl-markdown-content :where(svg.sl-inline-icon) {
   display: inline-block;
-  vertical-align: text-bottom;
+  vertical-align: text-top;
   margin: 0;
-  width: 1em;
-  height: 1em;
+  width: 1.125em;
+  height: 1.125em;
 }
 
 /* Bazzite's accent palette and typography. */
