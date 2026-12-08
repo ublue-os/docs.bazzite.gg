@@ -2,6 +2,7 @@ import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import icon from 'astro-icon';
+import sitemap from '@astrojs/sitemap';
 import remarkImageSizing from './src/plugins/image-sizing.mjs';
 import remarkYoutubeEmbed from './src/plugins/youtube-embed.mjs';
 
@@ -246,6 +247,12 @@ export default defineConfig({
         uk: { label: 'Українська', lang: 'uk' },
         zh_HK: { label: '中文（香港）', lang: 'zh-HK' },
         root: { label: 'English', lang: 'en' },
+      },
+    }),
+    sitemap({
+      i18n: {
+        defaultLocale: 'root',
+        locales: { fr: 'fr', cs: 'cs', uk: 'uk', zh_HK: 'zh-HK', root: 'en' },
       },
     }),
   ],
