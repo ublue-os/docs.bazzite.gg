@@ -1,0 +1,40 @@
+{
+  "name": "bazzite-documentation",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "description": "Bazzite is a custom image built upon Fedora Atomic Desktops that brings the best of Linux gaming to all of your devices.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "check": "biome check .",
+    "check:fix": "biome check --write ."
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.2.2",
+    "@astrojs/starlight": "^0.41.7",
+    "@iconify-json/fa6-brands": "^1.2.6",
+    "@iconify-json/fa6-solid": "^1.2.4",
+    "@iconify-json/mdi": "^1.2.3",
+    "@iconify-json/octicon": "^1.2.41",
+    "@iconify-json/simple-icons": "^1.2.106",
+    "astro": "^7.2.0",
+    "astro-icon": "^1.2.0",
+    "unist-util-visit": "^5.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.7",
+    "@astrojs/check": "^0.9.10",
+    "typescript": "^6.0.0"
+  }
+}

@@ -1,0 +1,197 @@
+@import url(https://fonts.googleapis.com/css?family=DM+Sans);
+@import url(https://fonts.googleapis.com/css?family=Fira+Code);
+
+/* Styles for custom components and converted Markdown constructs. */
+
+.sl-card-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: 1.5rem;
+}
+
+@media (max-width: 50rem) {
+  .sl-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sl-card {
+  background-color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 30px;
+}
+
+.sl-card > p:first-of-type > a {
+  font-size: 1.375rem;
+}
+
+.sl-card > strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.sl-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin-block: 1.5rem;
+}
+
+.sl-tabs {
+  border: 1px solid var(--sl-color-hairline, #e5e5e5);
+  border-radius: 0.5rem;
+  margin-block: 1.5rem;
+  overflow: hidden;
+}
+
+.sl-tab {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--sl-color-hairline, #e5e5e5);
+}
+
+.sl-tab:first-child {
+  border-top: none;
+}
+
+.sl-tab[data-label]::before {
+  content: attr(data-label);
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--sl-color-accent, #0070f3);
+}
+
+/*
+ * Inline-icon override.
+ * Starlight markdown.css sets every svg inside .sl-markdown-content to
+ * display:block so block-level images do not sit awkwardly on a baseline.
+ * That rule breaks inline icons: phrases like "click :gitlab: to file an
+ * issue" render with the icon on its own line. Markdown processing adds
+ * class="sl-inline-icon" on every Icon JSX it generates so this rule
+ * pulls those icons back inline. customCss is loaded outside @layer
+ * wrappers so this beats the layered Starlight rule regardless of order.
+ */
+.sl-markdown-content :where(svg.sl-inline-icon) {
+  display: inline-block;
+  vertical-align: text-top;
+  margin: 0;
+  width: 1.125em;
+  height: 1.125em;
+}
+
+/* Bazzite's accent palette and typography. */
+:root {
+  --sl-hue-accent: 285;
+  --sl-color-accent-low: oklch(0.92 0.2 285);
+  --sl-color-accent: oklch(0.6 0.2 285);
+  --sl-color-accent-high: oklch(0.4 0.2 285);
+  --sl-font-system:
+    "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu,
+    Cantarell, "Helvetica Neue", sans-serif;
+  --sl-font-system-mono: "Fira Code", ui-monospace, monospace;
+}
+:root[data-theme="light"] {
+  --sl-color-black: #f0f0f0;
+}
+[data-theme="dark"] {
+  --sl-hue-accent: 285;
+  --sl-color-accent-low: oklch(0.32 0.2 285);
+  --sl-color-accent: oklch(0.7 0.2 285);
+  --sl-color-accent-high: #a47bea;
+  --sl-color-black: #1c1c1c;
+  --sl-color-gray-2: rgba(226, 228, 233, 0.82);
+}
+[data-theme="light"] .only-dark,
+[data-theme="dark"] .only-light {
+  display: none;
+}
+[data-theme="dark"] .sl-card {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] header {
+  background-color: rgba(38, 38, 38, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+[data-theme="dark"] [data-open-modal] {
+  border-radius: 99999px;
+  background-color: rgba(0, 0, 0, 0.26);
+}
+.sl-markdown-content blockquote {
+  background-color: #fff;
+  border-radius: 5px 24px 24px 5px;
+  padding: 10px;
+}
+[data-theme="dark"] .sl-markdown-content blockquote {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .sl-markdown-content :not(pre) > code {
+  background-color: rgb(39, 42, 53);
+}
+h1#_top {
+  font-size: 2rem;
+  font-weight: 300;
+}
+[data-theme="dark"] h1#_top {
+  color: rgba(226, 228, 233, 0.56);
+}
+.sl-markdown-content h2 {
+  font-size: 1.5625rem;
+  font-weight: 300;
+}
+
+/*
+ * Links are not underlined to match the documentation's style.
+ * Unlayered, so it overrides the Starlight content-link underline.
+ */
+a {
+  text-decoration: none;
+}
+
+/*
+ * Starlight sets height:auto on iframes, which drops embeds to the browser's
+ * default ~150px and clips the player. Keep the 560px width and derive the
+ * height from the 16:9 ratio of YouTube video players.
+ */
+.sl-markdown-content iframe[src*="youtube.com/embed/"] {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+/*
+ * Splash home page has no sidebar, so Starlight caps content at 67.5rem.
+ * Widen it so the card grid has room; :root raises specificity above
+ * Page.astro's inline html:not([data-has-sidebar]) rule.
+ */
+
+/*
+ * Article images are capped at 85% of
+ * the viewport's larger side or 400px. Inline max-height from the image sizing
+ * plugin takes precedence.
+ */
+.sl-markdown-content img {
+  max-height: min(85vmax, 400px);
+}
+
+:root:not([data-has-sidebar]) {
+  --sl-content-width: 80rem;
+}
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sponsor-button {
+  background-color: var(--sl-color-accent);
+  border: none;
+  border-radius: 24px;
+  color: var(--sl-color-white);
+  cursor: pointer;
+  padding: 1rem;
+  text-decoration: none;
+}

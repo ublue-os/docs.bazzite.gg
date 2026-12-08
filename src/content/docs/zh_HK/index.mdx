@@ -1,0 +1,132 @@
+---
+title: 首頁
+template: splash
+---
+
+import { Icon } from 'astro-icon/components';
+
+# Bazzite，啟動！
+
+<div class="sl-card-grid">
+
+<div class="sl-card">
+
+[<Icon name="mdi:harddisk" class="sl-inline-icon" style="font-size: 1.375rem" /> **安裝Bazzite**](/General/Installation_Guide)
+
+Bazzite可以運行於絕大部分x86-64架構的桌機和筆記本之上。此外，Bazzite亦有針對於特定設備的支持，例如 [Framework](https://frame.work/)。 <br />
+
+Bazzite亦支持以控制器為主要交互方式的系統和設備，如家庭劇院（HTPC）以及各式各樣的掌機：
+
+- [華碩ROG Ally系列][ally]
+- [聯想Legion Go系列][legion_go]
+- [GPD掌機][gpd]
+- [OneXPlayer掌機][onex]
+- [Ayn掌機][ayn]
+- [Ayaneo掌機][ayaneo]
+- [Steam Deck][deck]
+- [其他x86-64架構的掌機][otherhand]
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="mdi:controller" class="sl-inline-icon" style="font-size: 1.375rem" /> **遊玩及安裝遊戲**][gaming]
+
+<Icon name="fa6-brands:steam" class="sl-inline-icon" /> [Steam](https://store.steampowered.com) 和 [Lutris](/Gaming/Game_Launchers#non-steam-games) 都已經預先安裝於Bazzite系統之中，為你打造一個裝完即玩嘅體驗！<sup>1</sup>
+
+此外，Bazzite亦兼容其他遊戲啟動器：
+
+- [Heroic Games Launcher](https://heroicgameslauncher.com/)為你提供無縫遊玩Epic遊戲的體驗
+- 可於內設應用程式商店安裝的遊戲啟動器，例如[osu!](https://flathub.org/zh-Hant/apps/sh.ppy.osu)和[Minecraft](https://flathub.org/zh-Hant/apps/org.prismlauncher.PrismLauncher)
+- ...以及[其他遊戲！](https://flathub.org/zh-Hant/apps/category/game/1)
+
+<small>\*<sup>1</sup> 大多數電腦游戲都可以透過Wine/Proton運行於Linux之上，詳情請參考 [**ProtonDB**](https://protondb.com)、[**Are We Anti-Cheat Yet?**](https://areweanticheatyet.com)和[**Can We Tux?**](https://tux.red/)</small>
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="mdi:download-circle" class="sl-inline-icon" style="font-size: 1.375rem" /> **安裝軟件**][installing_software]
+
+<small>註：由上之下的次序代表各種安裝途徑的推介先序</small>
+
+1. [Bazzite Portal][bazzite_portal]使用Bazzite推薦的安裝方式
+2. [Bazaar 應用程式商店 (Flatpak)][flatpak]包含大部份應用程式
+3. [Homebrew][homebrew]包含各種指令行軟件及工具
+4. [Distrobox容器][containers]提供各大Linux發行版的安裝包管理器(如`apt`、`dnf`、`pacman`等等)，通常用於開發工具和網頁寄存（Web Hosting）
+5. [Appimage][appimage]作為「綠色軟體」的載體
+
+此外，你亦可使用Bazzite系統內建的[`rpm-ostree`疊加套件到系統樹上][rpm-ostree]，但如非必要，我們並[不推介使用這個方法][rpm-ostree_caveats]。
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="fa6-solid:circle-arrow-down" class="sl-inline-icon" style="font-size: 1.375rem" /> **系統更新與回溯**][updateindex]
+
+Bazzite使用Fedora原子化更新系統，每次更新皆為啟動一個完整的唯讀系統映像檔。若更新後，你的系統出現異常，你可以回溯至90日內的任意一個系統映像檔，而你的個人檔案皆不會受影響。
+
+- [更新指南][updates]
+- [系統回溯][rollbacks]
+- [切換更新頻道][rebasing]
+- [Bazzite更新助手(`bazzite-rollback-helper`)][rollback-helper]
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="fa6-brands:android" class="sl-inline-icon" style="font-size: 1.375rem" /> **Android應用程式**][waydroid]
+
+你可以在[Waydroid](https://waydro.id/)內運行Android的應用程式!
+
+- 運行由辦公軟件和手機遊戲之間的任意應用程式
+- 支持於大部分應用程式上的自動ARM架構轉譯
+- 在毋須擔憂DRM限制的情況下使用各種串流軟件
+- 透過[Google Play Store](https://play.google.com/store/games)和[F-Droid](https://f-droid.org/)安裝軟件
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="fa6-solid:handshake" class="sl-inline-icon" style="font-size: 1.375rem" /> **合作與貢獻**][contrib]
+
+Bazzite從上游[Universal Blue](https://universal-blue.org/)帶來的一大特點是其開源貢獻的簡易性
+
+- 新系統壞了？你可以在[這裡提交Bug報告](/General/reporting_bugs)
+- 在[自定義映像][customimage]裏測試你的修改
+- 幫助我們更新**Bazzite 指南**和[加入翻譯文檔](https://github.com/ublue-os/docs.bazzite.gg/blob/main/README.md#translate-documentation)！
+
+</div>
+
+</div>
+
+[deck]: /Handheld_and_HTPC_edition/Handheld_Wiki/Steam_Deck
+[ally]: /Handheld_and_HTPC_edition/Handheld_Wiki/ASUS_ROG_Ally
+[legion_go]: /Handheld_and_HTPC_edition/Handheld_Wiki/Lenovo_Legion_Go
+[ayn]: /Handheld_and_HTPC_edition/Handheld_Wiki/Ayn_Handhelds
+[onex]: /Handheld_and_HTPC_edition/Handheld_Wiki/OneXPlayer_Handhelds
+[gpd]: /Handheld_and_HTPC_edition/Handheld_Wiki/GPD_Handhelds
+[ayaneo]: /Handheld_and_HTPC_edition/Handheld_Wiki/Ayaneo_Handhelds
+[run_win_game]: /Installing_and_Managing_Software#how-do-i-run-windows-applications
+[enable_proton]: /Gaming/Game_Launchers#enabling-proton-for-all-steam-games
+[flatpak]: /Installing_and_Managing_Software/Flatpak
+[bazzite_portal]: /Installing_and_Managing_Software/Bazzite_Portal
+[rpm-ostree]: /Installing_and_Managing_Software/rpm-ostree
+[distrobox]: /Installing_and_Managing_Software/Distrobox
+[installing_software]: /Installing_and_Managing_Software
+[contrib]: https://universal-blue.org/contributing.html
+[homebrew]: /Installing_and_Managing_Software/Homebrew
+[rpm-ostree_caveats]: /Installing_and_Managing_Software/rpm-ostree#major-caveats-using-rpm-ostree
+[steam_game_mode]: /Handheld_and_HTPC_edition/Steam_Gaming_Mode#what-is-steam-gaming-mode
+[appimage]: /Installing_and_Managing_Software/AppImage
+[updateindex]: /zh_HK/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/
+[updates]: /Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/updating_guide
+[rollbacks]: /Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rolling_back_system_updates
+[rebasing]: /Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rebase_guide
+[rollback-helper]: /Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/bazzite_rollback_helper
+[waydroid]: /Installing_and_Managing_Software/Waydroid_Setup_Guide
+[gaming]: /Gaming
+[quadlet]: /Installing_and_Managing_Software/Quadlet
+[otherhand]: /Handheld_and_HTPC_edition/Handheld_Wiki/Other_Handhelds
+[customimage]: /Advanced/creating_custom_image
+[containers]: /Installing_and_Managing_Software/Containers

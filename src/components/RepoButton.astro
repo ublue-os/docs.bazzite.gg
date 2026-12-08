@@ -1,0 +1,139 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<script>
+const REPO = 'ublue-os/bazzite';
+const CACHE_KEY = 'bazzite-repo-stats';
+const CACHE_TTL_MS = 60 * 60 * 1000;
+
+interface Stats {
+	tag: string;
+	stars: number;
+	forks: number;
+}
+
+const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
+
+async function fetchStats(): Promise<Stats> {
+	const headers = { Accept: 'application/vnd.github+json' };
+	const [repoRes, releaseRes] = await Promise.all([
+		fetch(`https://api.github.com/repos/${REPO}`, { headers }),
+		fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers }),
+	]);
+	if (!repoRes.ok || !releaseRes.ok) throw new Error('GitHub API request failed');
+	const repo = await repoRes.json();
+	const release = await releaseRes.json();
+	return { tag: release.tag_name, stars: repo.stargazers_count, forks: repo.forks_count };
+}
+
+function show(stats: Stats) {
+	const root = document.querySelector<HTMLElement>('[data-repo-stats]');
+	if (!root) return;
+	root.querySelector('[data-stat="tag"]')!.textContent = stats.tag;
+	root.querySelector('[data-stat="stars"]')!.textContent = compact(stats.stars);
+	root.querySelector('[data-stat="forks"]')!.textContent = compact(stats.forks);
+	root.hidden = false;
+}
+
+// The GitHub API allows 60 unauthenticated requests per hour per IP, so the
+// result is cached for the session. Stats are optional: on any failure the
+// button keeps showing only the repository name.
+async function loadStats() {
+	try {
+		const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? 'null') as {
+			at: number;
+			stats: Stats;
+		} | null;
+		if (cached && Date.now() - cached.at < CACHE_TTL_MS) return show(cached.stats);
+		const stats = await fetchStats();
+		sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), stats }));
+		show(stats);
+	} catch {
+		// Keep the name-only button.
+	}
+}
+
+loadStats();
+</script>
+
+<a
+	class="repo"
+	href="https://github.com/ublue-os/bazzite"
+	title="Go to repository"
+	aria-label="GitHub repository ublue-os/bazzite"
+>
+	<span class="repo-icon"><Icon name="octicon:mark-github-24" /></span>
+	<span class="repo-info">
+		<span class="repo-name">ublue-os/bazzite</span>
+		<span class="repo-stats" data-repo-stats hidden>
+			<span class="repo-stat"><Icon name="octicon:tag-16" /><span data-stat="tag"></span></span>
+			<span class="repo-stat"><Icon name="octicon:star-16" /><span data-stat="stars"></span></span>
+			<span class="repo-stat"><Icon name="octicon:repo-forked-16" /><span data-stat="forks"></span></span>
+		</span>
+	</span>
+</a>
+
+<style>
+	@layer starlight.core {
+		.repo {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.3rem 0.75rem;
+			border-radius: 15px;
+			background-image: linear-gradient(130deg, #0546ad 0%, #8a2be2 100%);
+			box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);
+			color: #fff;
+			line-height: 1.2;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+		.repo:hover {
+			color: #fff;
+			opacity: 0.8;
+		}
+		.repo-icon {
+			font-size: 1.5rem;
+			display: flex;
+		}
+		.repo-info {
+			display: flex;
+			flex-direction: column;
+			gap: 0.1rem;
+		}
+		.repo-name {
+			font-size: 0.8125rem;
+		}
+		.repo-stats {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			font-size: 0.6875rem;
+			opacity: 0.9;
+		}
+		.repo-stats[hidden] {
+			display: none;
+		}
+		.repo-stat {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+		}
+		.repo-stat svg {
+			display: block;
+			flex: none;
+		}
+
+		/* Narrow headers keep only the icon so the site title stays readable. */
+		@media (max-width: 50rem) {
+			.repo {
+				padding: 0.4rem;
+				border-radius: 50%;
+			}
+			.repo-info {
+				display: none;
+			}
+		}
+	}
+</style>

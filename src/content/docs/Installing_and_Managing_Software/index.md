@@ -1,0 +1,21 @@
+---
+title: Installing and Managing Applications
+---
+
+- [**Introduction to Installing Software on Bazzite**](/Installing_and_Managing_Software/software-intro)
+- [**Bazzite Portal**](/Installing_and_Managing_Software/Bazzite_Portal)
+- [**`ujust` Commands**](/Installing_and_Managing_Software/ujust)
+- [**Bazaar App Store (`flatpak`)**](/Installing_and_Managing_Software/Flatpak)
+- [**Homebrew (`brew`)**](/Installing_and_Managing_Software/Homebrew)
+- [**Containers**](/Installing_and_Managing_Software/Containers)
+  - [**Distrobox (Linux Package Managers)**](/Installing_and_Managing_Software/Distrobox)
+  - [**Quadlet (`systemd` and `podman` in Combination)**](/Installing_and_Managing_Software/Quadlet)
+- [**AppImage (Portable `.AppImage` Applications)**](/Installing_and_Managing_Software/AppImage)
+- [**Package Layering (`rpm-ostree`)**](/Installing_and_Managing_Software/rpm-ostree)
+- [**Waydroid Setup Guide (Android Applications)**](/Installing_and_Managing_Software/Waydroid_Setup_Guide)
+- [**Updates, Rollbacks, and Rebasing Images**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing)
+  - [**Bazzite Updater**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/bazzite_updater)
+  - [**Updates**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/updating_guide)
+  - [**Rolling Back Updates**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rolling_back_system_updates)
+  - [**Rebasing Images**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rebase_guide)
+  - [**`bazzite-rollback-helper`**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/bazzite_rollback_helper)

@@ -1,0 +1,132 @@
+---
+title: Accueil
+template: splash
+---
+
+import { Icon } from 'astro-icon/components';
+
+# Pour commencer
+
+<div class="sl-card-grid">
+
+<div class="sl-card">
+
+[<Icon name="mdi:harddisk" class="sl-inline-icon" style="font-size: 1.375rem" /> **Installer Bazzite**](/General/Installation_Guide)
+
+Bazzite prend en charge le matériel PC, de la plupart des ordinateurs de bureau et portables modernes jusqu'aux modèles spécialisés comme [Framework](https://frame.work/). <br />
+
+Bazzite prend également en charge le matériel compatible avec les manettes, comme les PC home cinéma et nombreux appareils portables :
+
+- [Appareils portables Asus][ally]
+- [Appareils portables Lenovo][legion_go]
+- [Appareils portables GPD][gpd]
+- [Appareils portables OneXPlayer][onex]
+- [Appareils portables Ayn][ayn]
+- [Appareils portables Ayaneo][ayaneo]
+- [Steam Deck][deck]
+- [Autres appareils portables PC][otherhand]
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="mdi:controller" class="sl-inline-icon" style="font-size: 1.375rem" /> **Jouer aux jeux vidéos**][gaming]
+
+Bazzite est fourni avec <Icon name="fa6-brands:steam" class="sl-inline-icon" /> [Steam](https://store.steampowered.com) and [Lutris](/Gaming/Game_Launchers#non-steam-games) pour faire tourner tous vos jeux PC<sup>1</sup> sur de multiples configurations !
+
+Il est également compatible avec d'autres outils tels que :
+
+- [Heroic Games Launcher](https://heroicgameslauncher.com/) pour une intégration avec Epic Games, GOG et Amazon Games.
+- Jeux et émulateurs de la boutique d'applications intégrée, allant de  [osu!](https://flathub.org/apps/sh.ppy.osu) à [Minecraft](https://flathub.org/apps/org.prismlauncher.PrismLauncher).
+- ...et [bien plus !](https://flathub.org/en/apps/category/game/1)
+
+<small>\*<sup>1</sup> Pour vérifier la compatibilité des jeux avec Linux, rendez-vous sur [**ProtonDB**](https://protondb.com) et [**Are We Anti-Cheat Yet?**](https://areweanticheatyet.com) pour plus d'informations</small>.
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="mdi:download-circle" class="sl-inline-icon" style="font-size: 1.375rem" /> **Installer des logiciels**][installing_software]
+
+<small>L'ordre correspond au niveau de recommandation.</small>
+
+1. [Portail Bazzite][ujust] pour utiliser les installateurs personnalisés de Bazzite.
+2. [Bazaar App Store (Flatpak)][flatpak] pour la plupart des apps.
+3. [Homebrew][homebrew] pour les apps et outils en ligne de commande.
+4. [Containers][containers] pour accéder à la plupart des gestionnaires de paquets Linux (`apt`, `dnf`, `pacman`, etc.), comme boîtes à outils de développement, et pour les services d'hébergement.
+5. [Appimage][appimage] pour les apps portables trouvées sur le Web.
+
+Il existe également le [package layering avec `rpm-ostree`][rpm-ostree], mais il est [recommandé de l'éviter si possible][rpm-ostree_caveats] car les "layered packages" peuvent empêcher les mises à jour futures tant qu'ils n'ont pas été supprimés.
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="fa6-solid:circle-arrow-down" class="sl-inline-icon" style="font-size: 1.375rem" /> **Mises à jour & Restauration**][updateindex]
+
+Des mises à jour en toute simplicité, avec des protections contre les régressions. Revenez à la version précédente ou effectuez un "rebase" vers une version antérieure de Bazzite datant de moins de 90 jours sans perdre vos fichiers personnels.
+
+- [Guide de mise à jour][updates]
+- [Restauration des mises à jour système][rollbacks]
+- ["Rebase" vers d'autres images][rebasing]
+- `bazzite-rollback-helper`
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="fa6-brands:android" class="sl-inline-icon" style="font-size: 1.375rem" /> **Applications Android**][waydroid]
+
+Exécutez des applications Android dans un conteneur grâce à [Waydroid](https://waydro.id/) !
+
+- Lancez tout ce que vous voulez, des logiciels de productivité aux jeux.
+- Prise en charge de la traduction ARM pour la plupart des applications.
+- Utilisez votre service de streaming préféré sans restrictions DRM.
+- Installez des apps via [Google Play Store](https://play.google.com/store/games) et [F-Droid](https://f-droid.org/).
+
+</div>
+
+<div class="sl-card">
+
+[<Icon name="fa6-solid:handshake" class="sl-inline-icon" style="font-size: 1.375rem" /> **Contribuer**][contrib]
+
+L'un des atouts de Bazzite (hérité de [Universal Blue](https://universal-blue.org/)) est sa facilité de contribution.
+
+- Quelque chose ne fonctionne pas ? Vous pouvez [signaler un bug](/General/reporting_bugs).
+- Ajoutez de nouvelles fonctionnalités en les testant dans une [image personnalisée][customimage].
+- - Nous encourageons également la modification de la documentation actuelle et l'[ajout de traductions](https://github.com/KyleGospo/docs.bazzite.gg/blob/main/README.md#translate-documentation).
+
+</div>
+
+</div>
+
+[deck]: /Handheld_and_HTPC_edition/Handheld_Wiki/Steam_Deck
+[ally]: /Handheld_and_HTPC_edition/Handheld_Wiki/ASUS_ROG_Ally
+[legion_go]: /Handheld_and_HTPC_edition/Handheld_Wiki/Lenovo_Legion_Go
+[ayn]: /Handheld_and_HTPC_edition/Handheld_Wiki/Ayn_Handhelds
+[onex]: /Handheld_and_HTPC_edition/Handheld_Wiki/OneXPlayer_Handhelds
+[gpd]: /Handheld_and_HTPC_edition/Handheld_Wiki/GPD_Handhelds
+[ayaneo]: /Handheld_and_HTPC_edition/Handheld_Wiki/Ayaneo_Handhelds
+[run_win_game]: /Installing_and_Managing_Software#how-do-i-run-windows-applications
+[enable_proton]: /Gaming/Game_Launchers#enabling-proton-for-all-steam-games
+[flatpak]: /Installing_and_Managing_Software/Flatpak
+[ujust]: /Installing_and_Managing_Software/ujust
+[rpm-ostree]: /Installing_and_Managing_Software/rpm-ostree
+[distrobox]: /Installing_and_Managing_Software/Distrobox
+[installing_software]: /Installing_and_Managing_Software
+[contrib]: https://universal-blue.org/contributing.html
+[homebrew]: /Installing_and_Managing_Software/Homebrew
+[rpm-ostree_caveats]: /Installing_and_Managing_Software/rpm-ostree#major-caveats-using-rpm-ostree
+[steam_game_mode]: /Handheld_and_HTPC_edition/Steam_Gaming_Mode#what-is-steam-gaming-mode
+[appimage]: /Installing_and_Managing_Software/AppImage
+[updateindex]: /fr/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/
+[updates]: /Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/updating_guide
+[rollbacks]: /Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rolling_back_system_updates
+[rebasing]: /Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rebase_guide
+[rollback-helper]: /Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/bazzite_rollback_helper
+[waydroid]: /Installing_and_Managing_Software/Waydroid_Setup_Guide
+[gaming]: /Gaming
+[quadlet]: /Installing_and_Managing_Software/Quadlet
+[otherhand]: /Handheld_and_HTPC_edition/Handheld_Wiki/Other_Handhelds
+[customimage]: /Advanced/creating_custom_image
+[containers]: /Installing_and_Managing_Software/Containers

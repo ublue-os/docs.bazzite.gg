@@ -1,0 +1,85 @@
+---
+interface Props {
+  name: string;
+  github?: string;
+  description?: string;
+  sponsor?: string;
+}
+
+const { name, github, description, sponsor } = Astro.props;
+---
+
+<div class="contributor-card">
+  {github && (
+    <img
+      class="avatar"
+      src={`https://github.com/${github}.png?size=128`}
+      alt=""
+      loading="lazy"
+    />
+  )}
+  <div class="info">
+    <div class="header">
+      {github ? (
+        <a class="name" href={`https://github.com/${github}`}>{name}</a>
+      ) : (
+        <span class="name">{name}</span>
+      )}
+      {sponsor && (
+        <a class="sponsor-badge" href={sponsor}>Sponsor</a>
+      )}
+    </div>
+    {description && <p class="description">{description}</p>}
+  </div>
+</div>
+
+<style>
+  .contributor-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    background-color: var(--sl-color-gray-6);
+    min-width: 0;
+  }
+  .contributor-card .avatar {
+    flex-shrink: 0;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .contributor-card .info {
+    min-width: 0;
+  }
+  .contributor-card .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .contributor-card a.name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--sl-color-accent);
+    text-decoration: none;
+  }
+  .contributor-card a.sponsor-badge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    background-color: var(--sl-color-accent);
+    color: #fff;
+    text-decoration: none;
+  }
+  .contributor-card .description {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--sl-color-gray-3);
+  }
+</style>

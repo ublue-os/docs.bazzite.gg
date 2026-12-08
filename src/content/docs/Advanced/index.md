@@ -1,0 +1,21 @@
+---
+title: Advanced Guides
+---
+
+- [**Adding User to a Group**](/Advanced/add-user-to-group)
+- [**Auto-Mounting Secondary Drives**](/Advanced/Auto-Mounting_Secondary_Drives)
+- [**Managing Gamescope Using ScopeBuddy**](/Advanced/scopebuddy)
+- [**Cardwire**](/Advanced/cardwire)
+- [**Custom Resolutions**](/Advanced/custom_resolution)
+- [**Bazzite Command-Line Tools**](/Advanced/bazzite-cli)
+- [**Using Looking-Glass**](/Advanced/looking-glass)
+- [**Best Shell Practices**](/Advanced/Best_Shell_Practices)
+- [**Booting to Rescue Mode**](/Advanced/rescue-and-emergency-mode)
+- [**Reset Forgotten User Password**](/Advanced/Reset_Forgotten_User_Password)
+- [**Using Swap for Additional Memory or Hibernation**](/Advanced/swapfile)
+- [**Show Detailed Init Logs During Boot**](/Advanced/plymouth_init)
+- [**Setting up Punktfunk on Bazzite**](/Advanced/Punktfunk)
+- [**Setting up Sunshine on Bazzite**](/Advanced/sunshine)
+- [**Enabling TRIM on LUKS-Encrypted Drives**](/Advanced/trim-on-luks)
+- [**How to Modify Initramfs and Dracut**](/Advanced/dracut-and-initramfs)
+- [**Creating A Custom Bazzite Image**](/Advanced/creating_custom_image)

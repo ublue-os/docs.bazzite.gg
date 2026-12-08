@@ -141,8 +141,12 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
-/site
+# Node / Astro
+node_modules/
+.astro/
+*.tsbuildinfo
+.env.*
+coverage/
 
 # mypy
 .mypy_cache/

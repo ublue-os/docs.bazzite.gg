@@ -1,0 +1,69 @@
+---
+title: Автоматичне монтування додаткових дисків
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="note" title={"Картки MicroSD монтуються автоматично, без жодних ручних дій."}>
+
+
+
+</Aside>
+
+## Відеопосібник
+
+[https://youtu.be/fN9lvkkrExI](https://youtu.be/fN9lvkkrExI)
+
+## Налаштування розділу з автоматичним монтуванням
+
+1. Відкрийте застосунок «Диски» (GNOME Disks), його піктограма має виглядати так. ![GNOME|50x50, 50%](/img/GNOME_Disks_icon.png)
+
+2. Очистіть розділ, який хочете використовувати, а потім на звільненому місці створіть новий.
+
+   ![](/img/automount.1.png)
+
+3. Задайте назву диска й файлову систему.
+
+<Aside type="caution" title={"Звіти про проблеми Bazzite приймає лише для файлових систем BTRFS/Ext4."}>
+
+
+
+</Aside>
+
+![](/img/automount.2_btrfs.1.png)
+![](/img/automount.2_btrfs.2.png)
+![](/img/automount.3.png)
+
+Тепер перезавантажте систему, і розділ має змонтуватися автоматично. Він має з'явитися в `/run/media/system/PARTITION_NAME`.
+
+![](/img/automount.4.png)
+
+## Монтування вручну
+
+![GNOME_Edit_Mount_Options|690x465, 75%](/img/GNOME_Edit_Mount_Options.png)
+
+![GNOME_Mount_Options|549x500, 75%](/img/GNOME_Mount_Options_new.png)
+
+Якщо не працює як слід, додайте в кінець `,user,exec`.
+
+![](/img/GNOME_Mount_Options_new.2.png)
+
+## Вирішення проблем
+
+### Аварійний режим після монтування?
+
+У цьому відеопосібнику показано, як відновити систему після помилок із монтуванням.
+
+[https://www.youtube.com/watch?v=-2wca_0CpXY](https://www.youtube.com/watch?v=-2wca_0CpXY)
+
+### Диски не монтуються автоматично, хоча мають файлову систему BTRFS/ext4 (під час кожного завантаження запитується автентифікація для монтування)
+
+1. Змонтуйте потрібні диски.
+
+2. Відкрийте «Диски» (GNOME Disks) і перейдіть до потрібного диска.
+
+3. Натисніть «Додаткові параметри розділу» → «Редагувати параметри монтування…» (Additional Partition Options > Edit Mount Options).
+
+4. Переконайтеся, що «Типові параметри сеансу користувача» (User Session Defaults) ВИМКНЕНО, а «Монтувати під час запуску системи» (Mount at system startup) УВІМКНЕНО, і натисніть «Гаразд» (Ok).
+
+5. Повторіть для інших дисків. Перевірити, що все спрацювало, можна у файлі fstab: там мають з'явитися відповідні UUID. `sudo cat /etc/fstab`.

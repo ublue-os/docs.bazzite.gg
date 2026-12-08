@@ -1,0 +1,21 @@
+---
+title: Встановлення застосунків і керування ними
+---
+
+- [**Вступ до встановлення програм у Bazzite**](/Installing_and_Managing_Software/software-intro)
+- [**Bazzite Portal**](/Installing_and_Managing_Software/Bazzite_Portal)
+- [**Команди `ujust`**](/Installing_and_Managing_Software/ujust)
+- [**Магазин застосунків Bazaar (`flatpak`)**](/Installing_and_Managing_Software/Flatpak)
+- [**Homebrew (`brew`)**](/Installing_and_Managing_Software/Homebrew)
+- [**Контейнери**](/Installing_and_Managing_Software/Containers)
+  - [**Distrobox (менеджери пакетів Linux)**](/Installing_and_Managing_Software/Distrobox)
+  - [**Quadlet (`systemd` і `podman` разом)**](/Installing_and_Managing_Software/Quadlet)
+- [**AppImage (портативні застосунки `.AppImage`)**](/Installing_and_Managing_Software/AppImage)
+- [**Накладання пакетів (`rpm-ostree`)**](/Installing_and_Managing_Software/rpm-ostree)
+- [**Посібник з налаштування Waydroid (Android-застосунки)**](/Installing_and_Managing_Software/Waydroid_Setup_Guide)
+- [**Оновлення, відкати та перебазування образів**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing)
+  - [**Bazzite Updater**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/bazzite_updater)
+  - [**Оновлення**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/updating_guide)
+  - [**Відкат оновлень**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rolling_back_system_updates)
+  - [**Перебазування образів**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rebase_guide)
+  - [**`bazzite-rollback-helper`**](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/bazzite_rollback_helper)
