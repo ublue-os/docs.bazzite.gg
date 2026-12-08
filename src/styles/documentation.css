@@ -94,7 +94,10 @@
   --sl-color-black: #1c1c1c;
   --sl-color-gray-2: rgba(226, 228, 233, 0.82);
 }
-
+[data-theme="light"] .only-dark,
+[data-theme="dark"] .only-light {
+  display: none;
+}
 [data-theme="dark"] .sl-card {
   background-color: rgba(0, 0, 0, 0.4);
 }
