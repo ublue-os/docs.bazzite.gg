@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+// Pages whose markdown body has its own `# Heading` already show that heading;
+// the frontmatter title above it would duplicate it. Fenced code is ignored so
+// `# comment` lines inside code blocks don't count.
+const body = Astro.locals.starlightRoute.entry.body ?? '';
+const hasOwnH1 = /^#\s+\S/m.test(body.replace(/^(```|~~~)[\s\S]*?^\1/gm, ''));
+---
+
+{!hasOwnH1 && <Default />}

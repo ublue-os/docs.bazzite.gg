@@ -1,0 +1,298 @@
+---
+title: Сумісність портативних пристроїв
+---
+
+import { Icon } from 'astro-icon/components';
+import { TabItem, Tabs, Aside } from '@astrojs/starlight/components';
+
+> Це загальніший посібник. Про вирішення проблем читайте в розділі [Особливості ігрового режиму Steam](/Handheld_and_HTPC_edition/quirks).
+
+## Можливості як у SteamOS
+
+<Aside type="note">
+
+[Bazzite Deck 44](https://universal-blue.discourse.group/t/bazzites-biggest-update-deck-44-has-launched-happy-birthday-to-universal-blue/12373) використовує [OpenGamepadUI](https://github.com/ShadowBlip/OpenGamepadUI) і [InputPlumber](https://github.com/shadowblip/InputPlumber) для повноцінної підтримки портативних пристроїв.
+
+Раніше це робив Handheld Daemon. Докладніше про це можна дізнатися [тут](https://universal-blue.discourse.group/t/a-brighter-future-for-bazzite/11575).
+
+
+</Aside>
+
+Образи Bazzite-Deck постачаються з [ігровим режимом Steam](/Handheld_and_HTPC_edition/Steam_Gaming_Mode), який відтворює досвід SteamOS. Мета — підтримувати більшість портативних ПК на x86_64 раніше, ніж SteamOS, і з тими самими перевагами, що й настільна версія Bazzite.
+
+***
+
+## Підтримувані портативні пристрої
+
+<Aside type="note" title={"Цей список неповний, і якщо пристрою в ньому немає, це не обов'язково означає, що Bazzite на ньому не працює."}>
+
+
+
+</Aside>
+
+_Натисніть назву пристрою, щоб переглянути налаштування після встановлення, функції, що працюють, проблеми та способи їх обійти._
+
+- [**Портативні пристрої ASUS**](/Handheld_and_HTPC_edition/Handheld_Wiki/ASUS_ROG_Ally)
+- [**Портативні пристрої Lenovo**](/Handheld_and_HTPC_edition/Handheld_Wiki/Lenovo_Legion_Go)
+- [**Портативні пристрої GPD**](/Handheld_and_HTPC_edition/Handheld_Wiki/GPD_Handhelds)
+- [**Портативні пристрої OneXPlayer**](/Handheld_and_HTPC_edition/Handheld_Wiki/OneXPlayer_Handhelds)
+- [**Портативні пристрої Ayn**](/Handheld_and_HTPC_edition/Handheld_Wiki/Ayn_Handhelds)
+- [**Портативні пристрої Ayaneo**](/Handheld_and_HTPC_edition/Handheld_Wiki/Ayaneo_Handhelds)
+- [**Steam Deck**](/Handheld_and_HTPC_edition/Handheld_Wiki/Steam_Deck)
+- [**Інші портативні пристрої**](/Handheld_and_HTPC_edition/Handheld_Wiki/Other_Handhelds)
+
+***
+
+## Керування TDP
+
+![TDP|409x1004, 33%](/img/TDP.png) ![Профілі живлення OGUI|1920x1200, 30%](/img/OGUI_Profile.jpg)
+
+Є кілька способів керувати TDP у Bazzite:
+
+<Aside type="note">
+
+Якщо в OpenGamepadUI ви бачите повідомлення `TDP managed by Steam`, це означає, що TDP вашого пристрою справді налаштовується через Steam.
+
+
+
+</Aside>
+
+<Aside type="tip">
+
+Якщо докладних налаштувань TDP не видно, спробуйте вибрати профіль **Performance** → прокрутіть униз і ввімкніть TDP і GPU Clocks. Після цього мають з'явитися докладні налаштування TDP у ватах.
+
+
+
+</Aside>
+
+<Tabs syncKey="_qam_steam">
+  <TabItem label="Меню швидкого доступу (QAM) клієнта Steam">
+    Якщо TDP вашого пристрою можна налаштовувати через SteamOS Manager, цей параметр буде тут. Якщо його немає, перевірте OpenGamepadUI або скористайтеся іншими способами налаштування TDP вашого пристрою.
+
+<Aside type="note">
+
+Як відкрити QAM, дивіться [тут](#how-do-i-open-the-qam).
+
+
+
+
+</Aside>
+  </TabItem>
+</Tabs>
+
+- Виберіть **<Icon name="mdi:lightning-bolt" class="sl-inline-icon" /> піктограму блискавки** й увімкніть розширені параметри (**Advanced**)
+- Після цього TDP можна змінити в окремому розкривному списку TDP.
+- Власне значення TDP можна задати, вибравши **Custom**, прокрутивши вниз і ввімкнувши **Custom TDP**, а потім змінивши значення **повзунком TDP**, що з'явиться.
+
+> [Ці пристрої](https://github.com/ublue-os/bazzite/blob/main/system_files/desktop/shared/usr/libexec/hwsupport/steamos-manager-hardware) за замовчуванням використовують цей спосіб.
+
+<Tabs>
+<TabItem label="OpenGamepadUI (OGUI)">
+  Це друге місце, де можна знайти керування TDP вашого пристрою. У цьому меню керування TDP забезпечує [PowerStation](https://github.com/ShadowBlip/PowerStation). Якщо ваш пристрій можна налаштувати через QAM у Steam, параметри продуктивності тут можуть бути, а можуть і не бути. Для налаштування пристрою можна користуватися будь-яким із двох способів.
+
+<Aside type="note">
+
+Як відкрити OGUI, дивіться [тут](#how-do-i-open-the-ogui-overlay).
+
+
+
+
+</Aside>
+</TabItem>
+</Tabs>
+
+> [Ці пристрої](https://github.com/ublue-os/bazzite/blob/main/system_files/desktop/shared/usr/libexec/hwsupport/powerstation-hardware) за замовчуванням використовують цей спосіб.
+
+<Tabs>
+<TabItem label="Плагіни Decky">
+  Якщо ні QAM у Steam, ні OGUI не дають налаштувати TDP, для цього також можна скористатися плагінами Decky. Але пам'ятайте, що такі плагіни заважатимуть один одному й конфліктуватимуть, якщо ввімкнути кілька одночасно.
+
+<Aside type="tip" title={"Переконайтеся, що працює лише один спосіб керування TDP (зокрема OGUI/PowerStation)!"}>
+
+
+
+
+</Aside>
+</TabItem>
+</Tabs>
+
+- Плагін [SimpleDeckyTDP](https://github.com/aarron-lee/SimpleDeckyTDP) підтримує TDP, відеокарту, регулятор живлення (Power Governor) та інші налаштування.
+  - Є також [графічний застосунок](https://github.com/aarron-lee/SimpleDeckyTDP-Desktop), але його треба встановлювати вручну.
+- [PowerControl](https://github.com/mengmeet/PowerControl) підтримує TDP, відеокарту й керування вентиляторами на деяких пристроях.
+- [Panel de Control](https://github.com/Hooandee/panel-de-control) також дає змогу задавати власний TDP, керувати вентиляторами й автоматично підбирати профілі залежно від того, як ви користуєтеся пристроєм.
+
+***
+
+### Як відкрити оверлей OGUI?
+
+![Оверлей|690x431, 75%](/img/OGUI_Overlay.jpg)
+
+Кнопка, яка відкриває OGUI, на різних пристроях різна. <small>_Ми щосили намагалися знайти схожі зображення..._</small>
+
+|     Пристрій    |                                                                                                                                      Зображення                                                                                                                                      | Назва кнопки                | Дія                             |
+| :-------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------- | :------------------------------ |
+|  Серія ROG Ally |                                                                        <Icon name="mdi:microsoft-dynamics-365" class="sl-inline-icon" />/<Icon name="simple-icons:nucleo" class="sl-inline-icon" />                                                                       | Кнопка Armory Crate         | Довге натискання                |
+| Серія Xbox Ally |                                                                                                   <Icon name="mdi:bookshelf" class="sl-inline-icon" />/<kbd>\|\|\\</kbd>                                                                                                  | Кнопка бібліотеки (Library) | Довге натискання                |
+|       MSI       |                                                                                                              <Icon name="simple-icons:wattpad" class="sl-inline-icon" />                                                                                                             | Центральна кнопка M         | Довге натискання                |
+|      Ayaneo     |                                                                                                                                       **. . .**                                                                                                                                      | Кнопка RC                   | Натискання                      |
+|    OneXPlayer   |                                                                                                              <Icon name="simple-icons:atlasos" class="sl-inline-icon" />                                                                                                             | Кнопка Guide                | Утримуйте Guide і натисніть QAM |
+|  Інші пристрої  | <Icon name="mdi:microsoft-xbox" class="sl-inline-icon" />/<Icon name="mdi:sony-playstation" class="sl-inline-icon" />/<Icon name="mdi:steam" class="sl-inline-icon" /> + <Icon name="mdi:gamepad-circle-right" class="sl-inline-icon" /> | Guide + B                   | Одне натискання                 |
+
+<Aside type="note" title={"Зараз OGUI вибірково ввімкнено для пристроїв зі списку дозволених, і він не призначений для HTPC. Якщо на вашому портативному пристрої OGUI не з'являється, створіть звіт про проблему на GitHub!"}>
+
+
+
+</Aside>
+
+<Aside type="tip">
+
+<Icon name="mdi:microsoft-xbox" class="sl-inline-icon" />/<Icon name="mdi:sony-playstation" class="sl-inline-icon" />/<Icon name="mdi:steam" class="sl-inline-icon" /> + <Icon name="mdi:gamepad-circle-right" class="sl-inline-icon" /> (Guide + B) — запасний варіант, який працює завжди
+
+
+
+</Aside>
+
+> Інструкції з увімкнення OGUI на непідтримуваних пристроях — [тут](/Handheld_and_HTPC_edition/Handheld_Wiki/Other_Handhelds#enabling-ogui-on-unsupported-devices). Вмикайте **на власний ризик**.
+
+***
+
+### Як відкрити QAM?
+
+Кнопка, яка відкриває QAM, на різних пристроях різна. <small>_Ми щосили намагалися знайти схожі зображення..._</small>
+
+|     Пристрій    |                                                                     Зображення                                                                     | Назва кнопки                      | Дія                                                                                                                                                                                                                                                |
+| :-------------: | :------------------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  Серія ROG Ally |       <Icon name="mdi:microsoft-dynamics-365" class="sl-inline-icon" />/<Icon name="simple-icons:nucleo" class="sl-inline-icon" />      | Кнопка Armory Crate               | Одне натискання                                                                                                                                                                                                                                    |
+| Серія Xbox Ally |                                  <Icon name="mdi:bookshelf" class="sl-inline-icon" />/<kbd>\|\|\\</kbd>                                 | Кнопка бібліотеки (Library)       | Одне натискання                                                                                                                                                                                                                                    |
+| Серія Legion Go |                                         <Icon name="mdi:tune-variant" class="sl-inline-icon" />                                         | Права кнопка Legion               | Одне натискання                                                                                                                                                                                                                                    |
+|       MSI       |                                             <Icon name="simple-icons:wattpad" class="sl-inline-icon" />                                            | Центральна кнопка M               | Одне натискання                                                                                                                                                                                                                                    |
+|      Ayaneo     |                                                                      _**//**_                                                                      | Кнопка користувацької функції (=) | Одне натискання                                                                                                                                                                                                                                    |
+|    OneXPlayer   |                                                                       `TURBO`                                                                      | Кнопка Turbo                      | Одне натискання                                                                                                                                                                                                                                    |
+|       GPD       | <Icon name="mdi:microsoft-xbox-controller-menu" class="sl-inline-icon" />/<Icon name="octicon:home-24" class="sl-inline-icon" /> | Кнопка Menu / кнопка Home.        | Довге натискання <Icon name="mdi:microsoft-xbox-controller-menu" class="sl-inline-icon" />, якщо є лише <Icon name="mdi:microsoft-xbox-controller-menu" class="sl-inline-icon" />, інакше одне натискання тієї, що праворуч. |
+
+Також меню швидкого доступу можна відкрити з клавіатури комбінацією <kbd>Ctrl</kbd> + <kbd>2</kbd>.
+
+***
+
+## Про контролер
+
+На більшості портативних пристроїв, крім Steam Deck, для повної функціональності емулюється контролер DualSense. Налаштування емуляції контролера можна знайти в QAM або OGUI.
+
+<Aside type="note">
+
+Як відкрити QAM, дивіться [тут](#how-do-i-open-the-qam).
+
+
+
+</Aside>
+
+<Aside type="caution" title={"Якщо емулювати контролер Xbox, частина функцій працюватиме гірше або не працюватиме зовсім."}>
+
+
+
+</Aside>
+
+<Aside type="note">
+
+Якщо є проблеми з гіроскопом, спробуйте вибрати в OGUI ціль емуляції контролера **deck-uhid**. RGB-підсвічуванням пристрою можна керувати за допомогою **плагіна Decky Huesync**.
+
+
+
+</Aside>
+
+Якщо на вашому пристрої є задні кнопки (paddles), варто використовувати контролер DualSense Edge або Steam Deck (**крім Ayn Loki**). За замовчуванням це вимкнено, бо деякі ігри неправильно призначають ці кнопки.
+
+Деяким іграм та емуляторам для правильної роботи керування потрібно **вимкнути** введення Steam.
+
+***
+
+### Керування робочим столом
+
+![desktop_controls_step_1|850x722, 75%](/img/handheld_desktop_control.png)
+
+Розкладки контролера для робочого столу за замовчуванням може не бути, якщо Steam неправильно налаштував контролер вашого портативного пристрою. Це можна виправити в налаштуваннях контролера Steam.
+
+Віртуальну клавіатуру надає екранна клавіатура Steam, яку треба налаштувати в режимі робочого столу. **Типової комбінації для екранної клавіатури Steam немає**, тож її треба призначити на будь-яку зручну кнопку, хоча зазвичай радять <Icon name="mdi:gamepad-circle-left" class="sl-inline-icon" />.
+
+<Aside type="tip">
+
+Екранну клавіатуру можна налаштувати в **Steam → Налаштування → Контролер → Розкладка для режиму робочого столу** (Steam → Settings → Controller → Desktop Layout).
+
+
+
+</Aside>
+
+Розкладки контролера для робочого столу за замовчуванням може не бути, якщо Steam неправильно налаштував контролер вашого портативного пристрою. Це можна виправити в налаштуваннях контролера Steam.
+
+<Aside type="note" title={"У KDE Plasma 6.7 з'явилася функція керування робочим столом за допомогою контролера. Вона конфліктує зі способом емуляції в Steam, тож вимкніть її або, навпаки, вимкніть емуляцію Steam, якщо хочете користуватися вбудованою підтримкою контролерів у Plasma."}>
+
+
+
+</Aside>
+
+> Докладніше — [тут](/General/issues_and_resolutions#gamepads-and-handheld-joysticks-dont-work-in-desktop-mode).
+
+***
+
+## Налаштування Decky
+
+Щоб встановити [Decky Loader](https://decky.xyz), відкрийте термінал хост-системи й введіть:
+
+```bash
+ujust setup-decky
+```
+
+Decky Loader можна відкрити в QAM з ігрового режиму Steam або режиму Big Picture.
+
+<Aside type="note">
+
+Як відкрити QAM, дивіться [тут](#how-do-i-open-the-qam).
+
+
+
+</Aside>
+
+### Плагіни Decky
+
+<Aside type="note" title={"Після оновлення Decky може зламатися або бути видаленим."}>
+
+
+
+</Aside>
+
+Встановлюйте необов'язкові [плагіни Decky](https://plugins.deckbrew.xyz/) для свого портативного пристрою. Якщо з Decky виникають серйозні проблеми, радимо видалити його, перш ніж повідомляти про помилки в Bazzite.
+
+***
+
+## Непідтримувані портативні пристрої
+
+<Aside type="note">
+
+Підтверджено, що деякі портативні пристрої завантажують Bazzite, але на них бракує підтримки драйверів у Linux, зокрема драйверів звуку.
+
+
+</Aside>
+
+Непідтримувані портативні пристрої _можуть працювати_ з Bazzite, але ви можете зіткнутися з неочікуваними й незадокументованими змінами. Якщо вашого портативного пристрою немає в списку, все одно можете спробувати Bazzite з образом Bazzite-Deck.
+
+На неперевіреному обладнанні результат може відрізнятися. Bazzite **не** застосовує автоматично виправлення, налаштування й зміни на непідтримуваних портативних пристроях, тож різні функції, можливо, доведеться налаштовувати вручну.
+
+<Aside type="note">
+
+Якщо ви вважаєте, що ваш пристрій уже добре підтримується в Linux, можете надіслати PR, щоб Bazzite офіційно його підтримувала.
+
+
+</Aside>
+
+> Інструкції з увімкнення OGUI на непідтримуваних портативних пристроях — [тут](/Handheld_and_HTPC_edition/Handheld_Wiki/Other_Handhelds#enabling-ogui-on-unsupported-devices).
+
+***
+
+## Застереження щодо e-GPU:
+
+- Ті самі [вимоги до відеокарти](/Gaming/Hardware_compatibility_for_gaming#steam-gaming-mode-requirements), що й для ігрового режиму Steam, стосуються й e-GPU.
+  - Відеокарти Nvidia **не підтримуються**, хоча Bazzite має експериментальний образ `-deck-nvidia`.
+
+> Можете прочитати [**загальний посібник із e-GPU для Linux + скрипт**](https://github.com/ewagner12/all-ways-egpu) і дотримуватися його на власний ризик.
+
+***

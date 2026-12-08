@@ -1,0 +1,49 @@
+---
+title: Увімкнення TRIM на дисках із шифруванням LUKS
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title={"Дотримуйтеся цього посібника на власний розсуд."}>
+
+
+
+</Aside>
+
+Скористайтеся `lsblk`, щоб знайти назву тому LUKS (наприклад, `luks-5641321xc65c6`). Скопіюйте цю назву й виконайте:
+
+```bash
+sudo cryptsetup refresh --perf-same_cpu_crypt --perf-submit_from_crypt_cpus \
+       --perf-no_read_workqueue --perf-no_write_workqueue \
+       --allow-discards --persistent <LUKS-volume-name>
+```
+
+<Aside type="tip">
+
+```bash
+sudo cryptsetup refresh --perf-same_cpu_crypt --perf-submit_from_crypt_cpus \
+    --perf-no_read_workqueue --perf-no_write_workqueue \
+    --allow-discards --persistent luks-5641321xc65c6
+```
+
+
+</Aside>
+
+***
+
+Щоб перевірити ввімкнені прапорці, виконайте
+
+```bash
+sudo cryptsetup status <LUKS-volume-name>
+```
+
+<Aside type="tip">
+
+```bash
+sudo cryptsetup status luks-5641321xc65c6
+```
+
+
+</Aside>
+
+***
