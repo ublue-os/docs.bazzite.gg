@@ -16,7 +16,7 @@ export default defineConfig({
       logo: { src: './src/assets/favicon.svg' },
       favicon: '/favicon.svg',
       editLink: { baseUrl: 'https://github.com/KyleGospo/docs.bazzite.gg/blob/main/src' },
-      components: { PageTitle: './src/components/PageTitle.astro' },
+      components: { PageTitle: './src/components/PageTitle.astro', Header: './src/components/Header.astro' },
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 6 },
       sidebar: [
         { label: 'Overview', link: '/' },
