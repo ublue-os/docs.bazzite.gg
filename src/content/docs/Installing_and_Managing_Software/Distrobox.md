@@ -84,7 +84,7 @@ Alternatively, use the command line:
 distrobox stop <container_name>
 ```
 
-```commmand
+```command
 distrobox rm -f <container_name>
 ```
 

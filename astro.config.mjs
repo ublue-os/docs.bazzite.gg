@@ -16,7 +16,8 @@ export default defineConfig({
         'Bazzite is a custom image built upon Fedora Atomic Desktops that brings the best of Linux gaming to all of your devices.',
       logo: { src: './src/assets/favicon.svg' },
       favicon: '/favicon.svg',
-      editLink: { baseUrl: 'https://github.com/KyleGospo/docs.bazzite.gg/blob/main/src' },
+      editLink: { baseUrl: 'https://github.com/ublue-os/docs.bazzite.gg/edit/main/' },
+      expressiveCode: { shiki: { langAlias: { command: 'sh' } } },
       components: { PageTitle: './src/components/PageTitle.astro', Header: './src/components/Header.astro' },
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 6 },
       sidebar: [

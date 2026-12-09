@@ -84,7 +84,7 @@ distrobox enter <container>
 distrobox stop <container_name>
 ```
 
-```commmand
+```command
 distrobox rm -f <container_name>
 ```
 

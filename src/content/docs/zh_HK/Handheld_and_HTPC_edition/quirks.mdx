@@ -52,15 +52,15 @@ ujust switch-to-ext4
     gnome-randr
     ```
 
-    !!! 溫馨提示
+<Aside type="note" title="溫馨提示">
 
-    ````
     當使用 `gnome-randr` 時，部分系統或未能正確顯示屏幕接口名稱。你可以執行以下指令，以列出所有已連接輸出的名稱（不含詳細資訊），其後將其與前一則指令的輸出結果進行比對，以找出實際屏幕接口名稱。
 
     ```bash
-    grep -r '<sup>connected' /sys/class/drm/*/status | grep -Po 'card.?-\K([</sup>/]*)'
+    grep -r '^connected' /sys/class/drm/*/status | grep -Po 'card.?-\K([^/]*)'
     ```
-    ````
+
+</Aside>
   </TabItem>
 </Tabs>
 
@@ -386,11 +386,11 @@ systemctl reboot
 
 <Tabs>
 <TabItem label="後備辦法">
-  !!! 警告
+<Aside type="caution" title="警告">
 
-  ```
   在使用以下辦法之前，請務必先嘗試重新啟動你的裝置！若操作不當，可能會導致遊戲、存檔及其他內容遺失。
-  ```
+
+</Aside>
 
   1. 使用 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F4</kbd> 開啟 TTY 連線，並以你的 Bazzite 用戶名及密碼登入，然後輸入以下指令：
 
