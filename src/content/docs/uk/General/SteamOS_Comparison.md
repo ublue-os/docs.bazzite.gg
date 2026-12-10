@@ -26,9 +26,9 @@ Bazzite — ігрова операційна система Linux, яку ро�
 - Корисне **програмне забезпечення для ігор**, як-от **Lutris, ScopeBuddy GUI, ProtonUp-QT/ProtonPlus, Protontricks** тощо.
 - Робоче середовище **GNOME** як альтернатива KDE Plasma.
 - Підтримка **віртуалізації** і **передавання відеокарти у віртуальну машину** (GPU passthrough) через Flatpak.
-- **Android-застосунки** можна встановлювати за допомогою [Waydroid](/Installing_and_Managing_Software/Waydroid_Setup_Guide).
-- Спрощене встановлення [**Sunshine**](/Advanced/sunshine) через Bazzite Portal, щоб легко транслювати свої ігри.
-- **[Bazzite Portal](/Installing_and_Managing_Software/Bazzite_Portal)** містить зручні скрипти [`ujust`](/Installing_and_Managing_Software/ujust) для налаштування програм і системи (наприклад, Secure Boot) і встановлення додаткового програмного забезпечення.
+- **Android-застосунки** можна встановлювати за допомогою [Waydroid](/uk/Installing_and_Managing_Software/Waydroid_Setup_Guide).
+- Спрощене встановлення [**Sunshine**](/uk/Advanced/sunshine) через Bazzite Portal, щоб легко транслювати свої ігри.
+- **[Bazzite Portal](/uk/Installing_and_Managing_Software/Bazzite_Portal)** містить зручні скрипти [`ujust`](/uk/Installing_and_Managing_Software/ujust) для налаштування програм і системи (наприклад, Secure Boot) і встановлення додаткового програмного забезпечення.
 - Використовує файлову систему **BTRFS** з **дедуплікацією** і **стисненням** (SteamOS використовує **Ext4**) і підтримує **автоматичне монтування** як **внутрішніх дисків**, так і **SD-карток**.
 
 ### Щоденне використання
@@ -41,7 +41,7 @@ Bazzite — ігрова операційна система Linux, яку ро�
 
 - Доступ до багатьох менеджерів пакетів і репозиторіїв у контейнерах за допомогою [Distrobox](https://distrobox.it).
 - [Homebrew](https://brew.sh/) попередньо встановлено для програм командного рядка.
-- [Накладайте](/Installing_and_Managing_Software/rpm-ostree) пакети Fedora на систему, і вони зберігатимуться між оновленнями системи.
+- [Накладайте](/uk/Installing_and_Managing_Software/rpm-ostree) пакети Fedora на систему, і вони зберігатимуться між оновленнями системи.
 - Більше інформації — у розділі [Development](https://dev.bazzite.gg).
 
 ### Покращення безпеки
@@ -50,4 +50,4 @@ Bazzite підтримує шифрування диска LUKS, Secure Boot і 
 
 Підтримка Secure Boot корисна й для подвійного завантаження з Windows, бо вона потрібна для деяких античитів.
 
-> Докладніше в [**посібнику з Secure Boot**](/General/Installation_Guide/secure_boot).
+> Докладніше в [**посібнику з Secure Boot**](/uk/General/Installation_Guide/secure_boot).

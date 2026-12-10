@@ -10,7 +10,7 @@ AppImage — універсальний формат пакетів, який н
 
 ![Gear Lever|500x500](/img/Gear_Level.png)
 
-Застосунки AppImage можна інтегрувати з робочим столом і керувати ними за допомогою [Gear Lever](https://github.com/mijorus/gearlever), який можна встановити з [Bazaar](/Installing_and_Managing_Software/Flatpak). Gear Lever також перевіряє наявність оновлень, але **встановлювати їх усе одно доведеться вручну**. Для керування AppImage дуже радимо встановити Gear Lever.
+Застосунки AppImage можна інтегрувати з робочим столом і керувати ними за допомогою [Gear Lever](https://github.com/mijorus/gearlever), який можна встановити з [Bazaar](/uk/Installing_and_Managing_Software/Flatpak). Gear Lever також перевіряє наявність оновлень, але **встановлювати їх усе одно доведеться вручну**. Для керування AppImage дуже радимо встановити Gear Lever.
 
 ## Сайт проєкту
 

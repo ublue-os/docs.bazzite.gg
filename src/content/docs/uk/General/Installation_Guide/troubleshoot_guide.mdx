@@ -27,12 +27,12 @@ import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="note">
 
-Новий встановлювач може не запуститися, якщо BIOS працює в режимі CSM Legacy, а не UEFI. Докладніше — в [**системних вимогах Bazzite**](/Gaming/Hardware_compatibility_for_gaming#minimum-system-requirements).
+Новий встановлювач може не запуститися, якщо BIOS працює в режимі CSM Legacy, а не UEFI. Докладніше — в [**системних вимогах Bazzite**](/uk/Gaming/Hardware_compatibility_for_gaming#мінімальні-системні-вимоги).
 
 
 </Aside>
 
-Скористайтеся [legacy ISO](/General/Installation_Guide/legacy-install) або спробуйте [альтернативний спосіб](/General/Installation_Guide/alternate-install-guide) встановлення Bazzite.
+Скористайтеся [legacy ISO](/uk/General/Installation_Guide/legacy-install) або спробуйте [альтернативний спосіб](/uk/General/Installation_Guide/alternate-install-guide) встановлення Bazzite.
 
 ***
 
@@ -46,7 +46,7 @@ import { Aside } from '@astrojs/starlight/components';
   - **Рішення 2:** вручну видаліть наявний Linux з EFI: [інструкцію див. нижче.](#як-видалити-залишкову-копію-grub)
   - **Рішення 3:** видаліть наявний EFI-розділ на диску. Якщо ви НЕ плануєте подвійне завантаження, зробіть це за допомогою GParted або «Дисків».
     - **Попередження:** це **незворотно**, і з диска буде видалено всі інші операційні системи, **зокрема Windows**
-  - **Рішення 4:** створіть новий EFI-розділ. Для цього можна скористатися ручною розміткою, як описано в [посібнику з ручної розмітки](/General/Installation_Guide/manual_partitioning), і створити новий EFI-розділ поряд із наявним.
+  - **Рішення 4:** створіть новий EFI-розділ. Для цього можна скористатися ручною розміткою, як описано в [посібнику з ручної розмітки](/uk/General/Installation_Guide/manual_partitioning), і створити новий EFI-розділ поряд із наявним.
     - Попередження: деякі BIOS не підтримують другий EFI-розділ на диску.
 - **Неправильна файлова система:** ця помилка виникає, якщо для кореневого розділу використано EXT4 або будь-яку іншу файлову систему. Для кореневого розділу потрібна BTRFS.
 - **Пошкоджений ISO-образ:** переконайтеся, що ISO-образ не пошкоджено, обчисливши контрольні суми.
@@ -58,7 +58,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ![No Space left on Device](/img/no_more_space_left.png)
 
-Ця помилка вводить в оману: насправді вона може з'являтися, коли встановлювачу не вистачає оперативної пам'яті. [**Для встановлення Bazzite потрібно щонайменше 8 ГБ оперативної пам'яті.**](/General/Installation_Guide/Installing_Bazzite_for_Desktop_or_Laptop_Hardware#minimum-system-requirements)
+Ця помилка вводить в оману: насправді вона може з'являтися, коли встановлювачу не вистачає оперативної пам'яті. [**Для встановлення Bazzite потрібно щонайменше 8 ГБ оперативної пам'яті.**](/uk/General/Installation_Guide/Installing_Bazzite_for_Desktop_or_Laptop_Hardware#minimum-system-requirements)
 
 ***
 
@@ -66,7 +66,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ![You need to load the kernel first](/img/you-need-to-load-the-kernel-first.png)
 
-Щоб пройти цей екран, вимкніть Secure Boot у BIOS. Якщо хочете користуватися Secure Boot, дотримуйтеся [**посібника з Secure Boot** (спосіб B)](/General/Installation_Guide/secure_boot).
+Щоб пройти цей екран, вимкніть Secure Boot у BIOS. Якщо хочете користуватися Secure Boot, дотримуйтеся [**посібника з Secure Boot** (спосіб B)](/uk/General/Installation_Guide/secure_boot).
 
 **Відеоінструкція**:
 
@@ -164,7 +164,7 @@ B. **Лише Bazzite:** перед встановленням видаліть 
 
 Якщо жодна з наведених вище помилок не стосується вашої проблеми або Bazzite досі не вдається встановити, спробуйте наш альтернативний спосіб встановлення:
 
-[**Спробуйте встановити Bazzite, перебазувавшись з Fedora Kinoite (KDE Plasma) або Fedora Silverblue (GNOME)**](/General/Installation_Guide/alternate-install-guide).
+[**Спробуйте встановити Bazzite, перебазувавшись з Fedora Kinoite (KDE Plasma) або Fedora Silverblue (GNOME)**](/uk/General/Installation_Guide/alternate-install-guide).
 
 ***
 

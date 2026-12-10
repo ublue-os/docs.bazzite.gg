@@ -161,8 +161,8 @@ Bazzite не існувала б без праці безлічі розробн
 
 [Завантажити Bazzite](https://bazzite.gg/) | [Документація][docs] | [GitHub](https://github.com/ublue-os/bazzite)
 
-[updates]: /Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing
-[installing_software]: /Installing_and_Managing_Software
-[customimage]: /Advanced/creating_custom_image
-[punktfunk]: /Advanced/Punktfunk
-[docs]: /
+[updates]: /uk/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing
+[installing_software]: /uk/Installing_and_Managing_Software
+[customimage]: /uk/Advanced/creating_custom_image
+[punktfunk]: /uk/Advanced/Punktfunk
+[docs]: /uk/

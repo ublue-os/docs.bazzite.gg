@@ -6,7 +6,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Мінімальні системні вимоги
 
-- **Прошивка**: UEFI (завантаження CSM/Legacy [**НЕ ПІДТРИМУЄТЬСЯ**](/General/FAQ#does-bazzite-support-csmlegacy-boot))
+- **Прошивка**: UEFI (завантаження CSM/Legacy [**НЕ ПІДТРИМУЄТЬСЯ**](/uk/General/FAQ#чи-підтримує-bazzite-завантаження-csmlegacy))
 - **Процесор (CPU)** : чотириядерний процесор від 2 ГГц або кращий
   - **Архітектура**: x86-64
 - **Оперативна пам'ять (RAM)**: 8 ГБ
@@ -37,7 +37,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="note">
 
-Ці вимоги стосуються лише [образів Bazzite-Deck](/Handheld_and_HTPC_edition/Steam_Gaming_Mode), які входять до всіх ISO-образів Bazzite для портативних пристроїв, і схожі на вимоги [SteamOS](https://store.steampowered.com/steamos/)
+Ці вимоги стосуються лише [образів Bazzite-Deck](/uk/Handheld_and_HTPC_edition/Steam_Gaming_Mode), які входять до всіх ISO-образів Bazzite для портативних пристроїв, і схожі на вимоги [SteamOS](https://store.steampowered.com/steamos/)
 
 
 </Aside>
@@ -46,13 +46,13 @@ import { Aside } from '@astrojs/starlight/components';
   - Серія RX 4xx і новіші
     - Також підтримуються вбудовані відеоядра 600M/700M
 - Відеокарти Intel Arc підтримуються з **незначними застереженнями** порівняно з обладнанням AMD
-- Відеокарти Nvidia підтримуються зі [**значними застереженнями**](/Handheld_and_HTPC_edition/quirks#nvidia-gpu-exclusive-issues-with-steam-gaming-mode) порівняно з обладнанням AMD. На жаль, це не залежить від мейнтейнерів Bazzite.
+- Відеокарти Nvidia підтримуються зі [**значними застереженнями**](/uk/Handheld_and_HTPC_edition/quirks#проблеми-ігрового-режиму-steam-характерні-для-відеокарт-nvidia) порівняно з обладнанням AMD. На жаль, це не залежить від мейнтейнерів Bazzite.
 - Потрібен обліковий запис [**Steam**](https://store.steampowered.com/)
   - Якщо облікового запису ще немає, його можна створити після встановлення
 
 ### Сумісні портативні пристрої
 
-У [**вікі про портативні пристрої**](/Handheld_and_HTPC_edition/Handheld_Wiki) перелічено перевірені портативні пристрої з належною підтримкою, зокрема Steam Deck, ASUS ROG Ally, Lenovo Legion Go та кілька інших.
+У [**вікі про портативні пристрої**](/uk/Handheld_and_HTPC_edition/Handheld_Wiki) перелічено перевірені портативні пристрої з належною підтримкою, зокрема Steam Deck, ASUS ROG Ally, Lenovo Legion Go та кілька інших.
 
 <hr />
 
@@ -60,7 +60,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="caution">
 
-Ігри в Linux значною мірою залежать від того, чи підтримує обладнання [Vulkan](/General/terms#software).
+Ігри в Linux значною мірою залежать від того, чи підтримує обладнання [Vulkan](/uk/General/terms#програмне-забезпечення).
 
 
 </Aside>
@@ -79,7 +79,7 @@ vulkaninfo | grep 'Instance Version'
 
 - Дуже старим пристроям, можливо, доведеться вдатися до трансляції OpenGL, яка працює гірше, має графічні проблеми тощо.
 
-> Якщо ваше обладнання підтримує лише Vulkan 1.1/1.2, спробуйте [**DXVK-Sarek**](https://github.com/pythonlover02/DXVK-Sarek). Він офіційно підтримується в [Proton-CachyOS](https://github.com/CachyOS/proton-cachyos) і вмикається [змінною середовища](/Gaming/launch-options-env-variables) `PROTON_DXVK_SAREK=1`. Однак не використовуйте цей параметр в іграх з античитом або в мережевих іграх.
+> Якщо ваше обладнання підтримує лише Vulkan 1.1/1.2, спробуйте [**DXVK-Sarek**](https://github.com/pythonlover02/DXVK-Sarek). Він офіційно підтримується в [Proton-CachyOS](https://github.com/CachyOS/proton-cachyos) і вмикається [змінною середовища](/uk/Gaming/launch-options-env-variables) `PROTON_DXVK_SAREK=1`. Однак не використовуйте цей параметр в іграх з античитом або в мережевих іграх.
 
 <Aside type="note">
 
@@ -110,7 +110,7 @@ PROTON_USE_WINED3D=1 %command%
 
 </Aside>
 
-**BTRFS — стандартна й рекомендована файлова система для Bazzite**. З усіх додаткових дисків, на яких ви плануєте грати, слід **зробити резервну копію, а потім переформатувати їх в Ext4 або BTRFS, але під час цієї операції всі дані на диску буде втрачено**. Відформатувати диски належним чином можна за допомогою [**«Дисків» GNOME на власний ризик**](/Advanced/Auto-Mounting_Secondary_Drives).
+**BTRFS — стандартна й рекомендована файлова система для Bazzite**. З усіх додаткових дисків, на яких ви плануєте грати, слід **зробити резервну копію, а потім переформатувати їх в Ext4 або BTRFS, але під час цієї операції всі дані на диску буде втрачено**. Відформатувати диски належним чином можна за допомогою [**«Дисків» GNOME на власний ризик**](/uk/Advanced/Auto-Mounting_Secondary_Drives).
 
 <Aside type="caution" title={"Під час переформатування всі дані на диску буде втрачено."}>
 
