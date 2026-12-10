@@ -12,7 +12,7 @@ import { TabItem, Tabs, Aside } from '@astrojs/starlight/components';
 
 - Системні вимоги Bazzite описано в [**посібнику з сумісності обладнання**](/Gaming/Hardware_compatibility_for_gaming).
 - Secure Boot і модуль TPM (Trusted Platform Module) підтримуються на більшості обладнання, але [**наш ключ потрібно зареєструвати під час або після встановлення**](#secure-boot).
-- [**Також підтримується подвійне завантаження з Windows**](#dual-booting-windows).
+- [**Також підтримується подвійне завантаження з Windows**](#подвійне-завантаження-з-windows).
 
 ### Що потрібно для встановлення
 
@@ -23,7 +23,7 @@ import { TabItem, Tabs, Aside } from '@astrojs/starlight/components';
 - Одна з цих програм, щоб записати або завантажити ISO-образ:
   - **Fedora Media Writer (рекомендовано)** ([Windows/macOS](https://github.com/FedoraQt/MediaWriter/releases), [Linux](https://flathub.org/en/apps/org.fedoraproject.MediaWriter))
   - **Rufus** ([Windows](https://rufus.ie/))
-  - **Ventoy** ([Windows, Linux](https://www.ventoy.net/)) (зверніть увагу: для роботи Secure Boot у Ventoy [**потрібні додаткові кроки**](https://www.ventoy.net/en/doc_secure.html))
+  - **Ventoy** ([Windows, Linux](https://www.ventoy.net/)) (зверніть увагу: використовуйте [**Ventoy 1.1.18 або новішу версію**](https://github.com/ventoy/Ventoy/releases), бо старіші версії не завантажують ISO-образи на основі Fedora 45. Також для роботи Secure Boot у Ventoy [**потрібні додаткові кроки**](https://www.ventoy.net/en/doc_secure.html))
 - Фізична дротова клавіатура **рекомендована**, а **для пристроїв без сенсорного екрана — обов'язкова**.
   - Є екранна клавіатура на випадок, якщо у вас немає фізичної USB-клавіатури.
     - Щоб нормально користуватися встановлювачем, потрібен сенсорний екран або миша.

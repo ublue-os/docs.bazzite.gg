@@ -1,0 +1,183 @@
+---
+title: Bazzite Portal
+---
+
+import { TabItem, Tabs, Aside } from '@astrojs/starlight/components';
+
+![Знімок екрана Bazzite Portal|1364x1074, 50%](/img/Bazzite_Portal.png)
+
+## Огляд
+
+Bazzite Portal — це інструмент налаштування, який за допомогою команд [`ujust`](/Installing_and_Managing_Software/ujust) вмикає функції, встановлює оновлення системи й окремі пакети, а також допомагає вирішувати проблеми з системою:
+
+- Встановлює корисні інструменти, як-от [Decky](https://github.com/SteamDeckHomebrew/decky-loader), [OpenRGB](https://github.com/calcprogrammer1/openrgb) і [Waydroid](https://github.com/waydroid/waydroid).
+- За допомогою [`topgrade`](https://github.com/topgrade-rs/topgrade) встановлює оновлення для кількох менеджерів пакетів, зокрема Bazzite, Flatpak (Bazaar), прошивки (`fwupdmgr`) і Brew.
+- Встановлює застосунки Homebrew з [tap Universal Blue](https://github.com/ublue-os/homebrew-tap) і додає вебзастосунки різних стримінгових сервісів.
+- Збирає системні журнали, відкочує оновлення системи, скидає Bazzite до стандартних налаштувань або перебазовує систему на іншу версію.
+
+<Aside type="tip" title={"Хочете дізнатися більше?"}>
+
+Як Bazzite Portal працює всередині, описано в розділі [Як працює Bazzite Portal](#як-працює-bazzite-portal).
+
+
+</Aside>
+
+## Запуск Bazzite Portal
+
+Bazzite Portal встановлено за замовчуванням. Щоб запустити застосунок:
+
+<Tabs syncKey="gnome-kde_plasma">
+  <TabItem label="KDE Plasma">
+    1\. Натисніть **Application Launcher** у нижньому лівому куті.
+    2\. Натисніть **System**.
+    3\. Натисніть **Bazzite Portal**.
+  </TabItem>
+
+  <TabItem label="GNOME">
+    1\. Натисніть кнопку **Activities** у верхньому лівому куті.
+    2\. Натисніть **App Grid**.
+    3\. Введіть «Bazzite».
+    4\. У результатах пошуку натисніть **Bazzite Portal**.
+  </TabItem>
+</Tabs>
+
+## Параметри налаштування
+
+Функції Bazzite Portal згруповано за категоріями:
+
+![Знімок екрана категорій Bazzite Portal|1391x312, 50%](/img/Bazzite_Portal_Categories.png)
+
+Нижче наведено неповний огляд з окремими пунктами кожної категорії.
+
+<hr />
+
+### Welcome!
+
+Ця категорія містить основні ресурси, посилання на спільноту й документацію, які допоможуть новим користувачам почати роботу з Bazzite.
+
+| Функція                                   | Опис                                                                    | Команда скрипту                                                                 |
+| :---------------------------------------- | :---------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
+| **Read the Bazzite Docs**                 | Відкриває офіційну онлайн-документацію Bazzite.                         | `xdg-open https://docs.bazzite.gg/`                                             |
+| **Browse your Bazaar**                    | Відкриває інструкції й запускає магазин застосунків Bazaar.             | Власний скрипт, що запускає Bazaar                                              |
+| **Get help through Discord**              | Відкриває офіційний Discord-сервер Bazzite для технічної підтримки.     | `xdg-open https://discord.gg/JQq48bYzrc`                                        |
+| **See our announcements in Discourse**    | Посилання на оголошення на форумі Discourse з важливими новинами.       | `xdg-open https://universal-blue.discourse.group/tags/c/bazzite/announcements/` |
+| **Join the official community on Reddit** | Відкриває офіційний сабреддит Bazzite.                                  | `xdg-open https://www.reddit.com/r/Bazzite/`                                    |
+
+<hr />
+
+### Install Applications
+
+Ця категорія пропонує програми, інструменти для розробки, ігрові плагіни й утиліти для керування обладнанням, які можна встановити через Homebrew, Distrobox або власні скрипти.
+
+| Функція                          | Опис                                                                       | Команда `ujust`      |
+| :------------------------------- | :------------------------------------------------------------------------- | :------------------- |
+| **Android Platform Tools**       | Інструменти командного рядка для роботи з ОС Android (через Brew).         | Скрипт Brew cask     |
+| **Antigravity**                  | IDE від Google зі штучним інтелектом (через Brew).                         | Скрипт Brew cask     |
+| **asusctl & ROG Control Center** | Утиліти для керування обладнанням ASUS.                                    | `asus`               |
+| ...                              | ...                                                                        | ...                  |
+| **Visual Studio Code**           | Відкритий редактор коду й налагоджувач від Microsoft (через Brew).         | Скрипт Brew cask     |
+| **VSCodium**                     | Відкрита спільнотна версія Visual Studio Code (через Brew).                | Скрипт Brew cask     |
+| **Waydroid**                     | Шар сумісності для запуску Android у контейнері в Linux.                   | `configure-waydroid` |
+
+<hr />
+
+### Media Applications
+
+Ця категорія встановлює вебзастосунки різних ігрових і відеостримінгових сервісів, як-от Spotify і YouTube.
+
+Завдяки цій інтеграції вебзастосунок можна запускати прямо з бібліотеки Steam. Наприклад:
+
+![Знімок екрана вебзастосунку Spotify у бібліотеці Steam|460x243, 70%](/img/Steam_Library_spotify.png)
+
+<hr />
+
+### Manage Bazzite
+
+Ця категорія дає змогу оновлювати систему й розв'язувати складніші проблеми. Ви можете зібрати системні журнали, відкотити оновлення системи, скинути Bazzite до стандартних налаштувань або перебазувати систему на іншу версію.
+
+- **Update Bazzite and Apps**: див. [посібник з оновлення](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/updating_guide).
+- **Rebase Bazzite** (_stable_ і _testing_): див. [посібник з перебазування](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rebase_guide).
+- **Rollback Bazzite**: див. [відкат оновлень](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rolling_back_system_updates) і [Bazzite Rollback Helper](/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/bazzite_rollback_helper).
+
+| Функція                         | Опис                                                         | Команда `ujust` / скрипту           |
+| :------------------------------ | :----------------------------------------------------------- | :---------------------------------- |
+| **Update your system**          | Оновлює Bazzite, застосунки Flatpak і компоненти системи.    | `update`                            |
+| **Move to stable track**        | Перебазовує систему на тег образу Bazzite `stable`.          | `brh rebase stable -y && reboot`    |
+| **Move to testing track**       | Перебазовує систему на тег образу Bazzite `testing`.         | `brh rebase testing -y && reboot`   |
+| ...                             | ...                                                          | ...                                 |
+| **Manage GRUB menu visibility** | Налаштовує показ меню GRUB під час завантаження системи.     | `configure-grub`                    |
+| **Configure GRUB timeout**      | Задає час очікування, перш ніж GRUB завантажить типовий пункт. | `grub-timeout`                    |
+| **Reboot to UEFI**              | Перезавантажує систему одразу в налаштування прошивки UEFI.  | `systemctl reboot --firmware-setup` |
+
+<hr />
+
+### Tweak Systems
+
+Ця категорія містить системні налаштування, зокрема дозволи користувача, автомонтування дисків, керування знімками, маршрутизацію звуку й перемикачі масштабування на GPU.
+
+| Функція                        | Опис                                                                                       | Команда `ujust`            |
+| :----------------------------- | :----------------------------------------------------------------------------------------- | :------------------------- |
+| **Add "input" group**          | Додає обліковий запис користувача до групи `input` для сумісності з драйверами контролерів. | `add-user-to-input-group`  |
+| **Boot to Windows from Steam** | Додає в Steam ярлик для автоматичного перезавантаження у Windows при подвійному завантаженні. | `setup-boot-windows-steam` |
+| **Clean Steam icons**          | Вмикає автоматичне очищення значків на робочому столі, які створює Steam.                   | `steam-icons`              |
+| ...                            | ...                                                                                        | ...                        |
+| **Automounting**               | Керує автомонтуванням розділів `BTRFS` і `EXT4` з мітками в `/run/media/system`.            | `automounting`             |
+| **Toggle Input Remapper**      | Керує Input Remapper і показом його графічного засобу запуску.                              | `restore-input-remapper`   |
+| **SteamOS Automounting**       | Вмикає або вимикає правила автомонтування файлових систем зі SteamOS.                       | `steamos-automount`        |
+
+<hr />
+
+### Troubleshoot
+
+Ця категорія містить утиліти діагностики й відновлення для вирішення поширених проблем.
+
+| Функція                    | Опис                                                                              | Команда `ujust` / скрипту   |
+| :------------------------- | :-------------------------------------------------------------------------------- | :-------------------------- |
+| **Collect system logs**    | Збирає системні записи й відомості про обладнання у звіт, яким можна поділитися.  | `get-logs`                  |
+| **Rollback Bazzite**       | Повертає систему до попереднього розгортання образу.                              | `brh rollback -y && reboot` |
+| **Save kernel panics**     | Вмикає або вимикає журнал паніки `ramoops`, щоб журнали збоїв зберігалися після перезавантаження. | `toggle-save-panics` |
+| ...                        | ...                                                                               | ...                         |
+| **Run benchmark**          | Запускає хвилинну перевірку продуктивності процесора.                             | `benchmark`                 |
+| **Enable REISUB**          | Вмикає або вимикає комбінацію клавіш SysRq для безпечнішого примусового перезавантаження. | `reisub`            |
+| **Regenerate GRUB config** | Створює конфігурацію GRUB заново й шукає інші ОС для подвійного завантаження.      | `regenerate-grub`           |
+
+<hr />
+
+## Як працює Bazzite Portal
+
+У цьому розділі пояснено, як Bazzite Portal за допомогою файлу конфігурації впорядковує й запускає команди [`ujust`](/Installing_and_Managing_Software/ujust).
+
+Конфігурація Bazzite Portal зберігається у файлі `/usr/share/yafti/yafti.yml`, де можна побачити пункти меню й команди, які вони запускають.
+
+Наприклад, цей запис показує команди `ujust`, які використовує параметр `iwd`:
+
+```yaml
+     - id: "toggle-iwd"
+        title: "iwd"
+        description: "Enable or disable iwd as the Wi-Fi backend instead of wpa_supplicant."
+        default: false
+        status_script: "ujust toggle-iwd status"
+        options:
+          - id: "enable"
+            label: "Enable"
+            script: "ujust toggle-iwd enable"
+          - id: "disable"
+            label: "Disable"
+            script: "ujust toggle-iwd disable"
+
+```
+
+З цієї конфігурації Bazzite Portal створює пункти меню, які дають змогу ввімкнути або вимкнути `iwd`:
+
+![Знімок екрана параметрів iwd у Bazzite Portal|909x639, 50%](/img/Bazzite_Portal_iwd.png)
+
+<Aside type="tip" title={"Хочете дізнатися більше?"}>
+
+Докладніше про те, як працює окрема команда `ujust`, див. у розділі [«Перегляд коду кожного скрипту `ujust`»](/Installing_and_Managing_Software/ujust#view-each-ujust-scripts-source-code).
+
+
+</Aside>
+
+## Сайт проєкту
+
+[https://github.com/ublue-os/yafti-gtk/](https://github.com/ublue-os/yafti-gtk/)
