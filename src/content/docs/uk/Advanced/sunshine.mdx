@@ -1,0 +1,375 @@
+---
+title: Налаштування Sunshine у Bazzite
+---
+
+import { TabItem, Tabs, Aside } from '@astrojs/starlight/components';
+
+## Що відбувається із Sunshine у Bazzite?
+
+Раніше пакет Sunshine постачався й оновлювався разом з образом. Тривалий час Sunshine не мав стабільного пакета для Fedora 43 і 44, тож Bazzite довелося використовувати пакет Sunshine-Beta. Через кілька змін назви служби systemd у цьому пакеті стримінг у користувачів неодноразово переставав працювати після оновлення.
+Після вилучення Sunshine з базового образу версії Sunshine не залежать від оновлень Bazzite, тож такої ситуації більше не виникає.
+
+Рекомендований спосіб налаштувати Sunshine у Bazzite — через **Bazzite Portal**, який тепер допомагає встановити стабільний пакет Sunshine у форматі **Flatpak**.
+
+<Aside type="note" title={"16 травня 2026 року Sunshine нарешті випустив пакет для F43 і F44. Проте Sunshine уже вилучили з базового образу Bazzite разом з оновленням до Fedora 44 29 квітня 2026 року."}>
+
+
+
+</Aside>
+
+## Що робити, якщо я вже користуюся Sunshine?
+
+<Aside type="note">
+
+Якщо у вас образ Bazzite-Deck, прочитайте [цей розділ](#налаштування-sunshine-в-образах-deck)
+
+
+
+</Aside>
+
+Інструкція нижче допоможе перейти на Sunshine у форматі Flatpak.
+
+<Aside type="caution" title={"Наполегливо радимо робити це з фізичним доступом до комп'ютера або принаймні з налаштованим підключенням через SSH."}>
+
+
+
+</Aside>
+
+1. Відкрийте Bazzite Portal і виберіть **Sunshine**
+   ![Меню Bazzite Portal|400x300](/img/sunshine-bazzite-portal-menu.png)
+2. Виберіть **Enable**
+   ![Підменю Bazzite Portal|250x200](/img/sunshine-bazzite-portal-submenu.png)
+3. З'явиться вікно терміналу. Дочекайтеся завершення встановлення. Потім вас попросять ввести пароль, щоб надати Sunshine додаткові дозволи для захоплення екрана й інших функцій.
+4. Саме час перевірити, чи працює нове налаштування. Ваші налаштування мають зберегтися.
+
+## Обмеження встановлення через Bazzite Portal
+
+Bazzite Portal допомагає встановити й налаштувати лише стабільний пакет Sunshine у форматі **Flatpak**. Якщо ви хочете спробувати бета-пакет, щоб отримати виправлення для своєї системи, чи з інших причин, його доведеться встановити вручну.
+
+<Aside type="note">
+
+Bazzite Portal також може встановити **експериментальний** бета-пакет Sunshine через **Brew** для образів Deck. Проте відомо, що він має проблеми із захопленням екрана й значком у системному лотку.
+
+
+
+</Aside>
+
+## Альтернативні способи встановлення Sunshine
+
+Sunshine має репозиторій RPM (COPR) зі своїм пакетом для Fedora. Ви можете спробувати встановити Sunshine альтернативними способами, наведеними нижче, хоча вони мають певні обмеження.
+
+<Aside type="caution" title={"Встановлення Sunshine цими способами офіційно не підтримується. Про проблеми із самим Sunshine повідомляйте в основний репозиторій Sunshine, а про проблеми з пакуванням — у відповідні репозиторії пакетів."}>
+
+
+
+</Aside>
+
+<Tabs syncKey="layering_from_the_copr">
+  <TabItem label="Накладання з COPR">
+    Це схоже на ситуацію, коли Sunshine входить (або входив) до образу.
+    Накладіть пакет Sunshine з [офіційного стабільного COPR](https://copr.fedorainfracloud.org/coprs/lizardbyte/stable/), виконавши:
+
+    ```bash
+    sudo dnf5 copr enable lizardbyte/stable
+    rpm-ostree install Sunshine
+    ```
+
+<Aside type="note">
+
+Зверніть увагу: Sunshine не підтримує стабільну версію між основними оновленнями Fedora. Цілком імовірно, що для наступного основного оновлення Bazzite нового пакета не буде! Через це оновлення системи не виконуватимуться, доки Sunshine не випустить оновлений пакет. У такому разі вас попросять виконати `rpm-ostree reset`, щоб видалити всі накладені пакети.
+
+
+
+
+</Aside>
+  </TabItem>
+
+
+<TabItem label="Накладання пакета від спільноти">
+  Це схоже на ситуацію, коли Sunshine входить (або входив) до образу.
+  На відміну від офіційного COPR Sunshine, цей репозиторій підтримується спеціально для Fedora і матиме оновлений пакет для кожного основного випуску Sunshine і Bazzite. Несумісні зміни враховуються в самому пакеті, а його тестують на Fedora і Bazzite, щоб оновлення проходило гладко.
+
+  Накладіть пакет Sunshine з [COPR, який підтримує спільнота](https://copr.fedorainfracloud.org/coprs/pvermeer/sunshine/), виконавши:
+
+  ```bash
+  sudo dnf5 copr enable pvermeer/sunshine
+  rpm-ostree install sunshine
+  ```
+
+<Aside type="note">
+
+Цей пакет від спільноти підтримує _pvermeer_. Bazzite офіційно його не схвалює, не підтримує й не пакує.
+
+
+
+
+</Aside>
+</TabItem>
+</Tabs>
+
+
+## Встановлення Sunshine Beta
+
+Sunshine не має репозиторію для свого пакета Flatpak. Ви можете спробувати встановити Sunshine Beta альтернативними способами, наведеними нижче, хоча вони мають певні обмеження.
+
+<Aside type="note">
+
+Встановлення Sunshine цими способами офіційно не підтримується. Про проблеми із Sunshine **Beta** повідомляйте в основний репозиторій Sunshine, а про проблеми з пакуванням — у відповідні репозиторії пакетів.
+
+
+
+</Aside>
+
+<Tabs syncKey="installing_the_beta_flatpak_manually">
+  <TabItem label="Встановлення бета-версії Flatpak вручну">
+    Sunshine не має бета-репозиторію для свого Flatpak і не розміщує його в репозиторії flathub-beta, тож Flatpak доведеться завантажити вручну зі [сторінки випусків на GitHub](https://github.com/LizardByte/Sunshine/releases)
+
+    1. Натисніть `Read more` унизу потрібного випуску.
+    2. Знайдіть і завантажте `sunshine_x86_64.flatpak` (або aarch64 для пристроїв ARM). Завантажений файл має зберегтися в `~/Downloads/`
+    3. Виконайте такі команди:
+
+    ```bash
+    flatpak install --system ~/Downloads/sunshine_x86_64.flatpak
+    flatpak run --command=additional-install.sh dev.lizardbyte.app.Sunshine
+    systemctl --user enable --now app-dev.lizardbyte.app.Sunshine
+    ```
+
+<Aside type="note" title={"Оновлювати пакет доведеться вручну, повторюючи ці кроки для кожної версії."}>
+
+
+
+
+</Aside>
+  </TabItem>
+
+
+<TabItem label="Накладання офіційного пакета LizardByte">
+  Це схоже на ситуацію, коли Sunshine входить (або входив) до образу.
+  Накладіть пакет Sunshine Beta з [офіційного бета-COPR](https://copr.fedorainfracloud.org/coprs/lizardbyte/beta/), виконавши:
+
+  ```bash
+  sudo dnf5 copr enable lizardbyte/beta
+  rpm-ostree install Sunshine
+  ```
+
+<Aside type="caution">
+
+Зверніть увагу: оновлення системи не виконуватимуться, якщо Sunshine не випустить оновлений пакет для майбутніх версій Fedora (наприклад, Fedora 45). У такому разі вас попросять виконати `rpm-ostree reset`, щоб видалити всі накладені пакети.
+
+
+
+
+</Aside>
+</TabItem>
+
+
+<TabItem label="Накладання бета-пакета від спільноти">
+  Накладіть [пакет](https://copr.fedorainfracloud.org/coprs/pvermeer/sunshine/) Sunshine/Sunshine-Beta, який підтримує спільнота, виконавши:
+
+  ```bash
+  sudo dnf5 copr enable pvermeer/sunshine
+  rpm-ostree install sunshine-beta
+  ```
+
+<Aside type="note">
+
+Цей пакет від спільноти підтримує _pvermeer_. Bazzite офіційно його не схвалює, не підтримує й не пакує.
+
+
+
+
+</Aside>
+</TabItem>
+
+
+<TabItem label="Встановлення експериментального пакета Brew">
+  Цей спосіб призначений насамперед для користувачів образів Deck.
+  Виберіть Yes у Bazzite Portal 🡒 App Install 🡒 Sunshine 🡒 Enable Beta (Brew).
+
+<Aside type="note" title={"Цей пакет експериментальний і має відомі проблеми із захопленням екрана й значком у системному лотку. Під час встановлення через Bazzite Portal значок у лотку вимикається, а режимом захоплення за замовчуванням стає KMS."}>
+
+
+
+
+</Aside>
+</TabItem>
+</Tabs>
+
+
+## Налаштування Sunshine в образах Deck
+
+В **ігровому режимі** образи Deck використовують мікрокомпозитор gamescope від Valve. Оскільки gamescope не підтримує захоплення через XDG Portal чи KWin ScreenCast, для стримінгу потрібне захоплення через KMS. Пакет Sunshine у форматі Flatpak не підтримує захоплення через Kernel Mode Setting, тож якщо ви хочете транслювати з **ігрового режиму**, Sunshine доведеться встановити іншим способом. У **режимі робочого столу** можна транслювати із захопленням через XDG Portal.
+
+<Tabs syncKey="installing_the_experimental_brew_package_from_bazzite_portal">
+  <TabItem label="Встановлення експериментального пакета Brew через Bazzite Portal">
+    Виберіть Yes у Bazzite Portal 🡒 App Install 🡒 Sunshine 🡒 Enable Beta (Brew).
+
+<Aside type="note" title={"Цей пакет експериментальний і має відомі проблеми із захопленням екрана й значком у системному лотку. Під час встановлення через Bazzite Portal значок у лотку вимикається, а режимом захоплення за замовчуванням стає KMS."}>
+
+
+
+
+</Aside>
+  </TabItem>
+
+
+<TabItem label="Накладання офіційного стабільного пакета LizardByte">
+  Це схоже на ситуацію, коли Sunshine входить (або входив) до образу.
+  Накладіть пакет Sunshine з [офіційного стабільного COPR](https://copr.fedorainfracloud.org/coprs/lizardbyte/stable/), виконавши:
+
+  ```bash
+  sudo dnf5 copr enable lizardbyte/stable
+  rpm-ostree install Sunshine
+  ```
+
+<Aside type="caution">
+
+Зверніть увагу: оновлення системи не виконуватимуться, якщо Sunshine не випустить оновлений пакет для майбутніх версій Fedora (наприклад, Fedora 45). У такому разі вас попросять виконати `rpm-ostree reset`, щоб видалити всі накладені пакети.
+
+
+
+
+</Aside>
+</TabItem>
+
+
+<TabItem label="Накладання стабільного пакета від спільноти">
+  Накладіть [пакет](https://copr.fedorainfracloud.org/coprs/pvermeer/sunshine/) Sunshine/Sunshine-Beta, який підтримує спільнота, виконавши:
+
+  ```bash
+  sudo dnf5 copr enable pvermeer/sunshine
+  rpm-ostree install sunshine
+  ```
+
+<Aside type="note">
+
+Цей пакет від спільноти підтримує _pvermeer_. Bazzite офіційно його не схвалює, не підтримує й не пакує.
+
+
+
+
+</Aside>
+</TabItem>
+</Tabs>
+
+
+## Порівняння способів встановлення Sunshine у Bazzite
+
+|              Спосіб              | Flatpak (Bazzite Portal)                       | Brew (Bazzite Portal)                                   | Накладання з офіційного COPR                                 | Накладання з COPR спільноти                                  |
+| :------------------------------: | :--------------------------------------------- | :------------------------------------------------------ | :----------------------------------------------------------- | :----------------------------------------------------------- |
+|  Не блокує оновлення системи     | ✅ Встановлення в просторі користувача          | ✅ Встановлення в просторі користувача                   | ❌ Може блокувати оновлення, якщо COPR не оновлено            | ℹ️ Активно підтримує **pvermeer**                            |
+| Версія не залежить від образу    | ✅ Можна закріпити вручну                       | ✅ Версію закріплено за замовчуванням                    | ❌ Закріпити вручну через rpm-ostree не можна\[<sup>1</sup>]  | ❌ Закріпити вручну через rpm-ostree не можна\[<sup>1</sup>]  |
+|   Захоплення через Kernel Mode Setting | ❌ Flatpak не підтримує SetCap             | ℹ️ Можливі проблеми на Nvidia                           | ✅ Відомих проблем немає                                      | ✅ Відомих проблем немає                                      |
+|        Стабільна версія          | ✅ За замовчуванням використовується стабільна  | ℹ️ Потрібне ручне встановлення                          | ❌ Непостійні збірки для випусків Fedora[^2]                  | ✅ Автооновлення, перевірено спільнотою                       |
+|         Бета-версія              | ℹ️ Потрібні ручне встановлення й оновлення     | ✅ За замовчуванням бета, закріплена за замовчуванням    | ℹ️ Автооновлення, можливі несумісні зміни                    | ✅ Автооновлення, перевірено спільнотою                       |
+|     Стабільність і підтримка     | ✅ Офіційно підтримується                       | ℹ️ Експериментальний, відомі проблеми зі значком у лотку | ❌ Непостійні збірки для випусків Fedora[^2]                  | ✅ Автооновлення, перевірено спільнотою                       |
+
+[^1]: Технічно можна завантажити збірки з COPR і накласти їх вручну, але для цього доведеться видалити й заново встановити пакет.
+
+[^2]: Sunshine випускав стабільні пакети непостійно (тобто не надавав пакетів для нових випусків Fedora). Див. [цей розділ](#що-відбувається-із-sunshine-у-bazzite).
+
+Зрештою в помічнику встановлення Sunshine у Bazzite Portal вирішили використовувати Flatpak для настільних образів і Brew (бета) для образів Deck.
+
+## Стримінг через віртуальний дисплей
+
+Див. [Власні роздільності екрана](/Advanced/custom_resolution#guide-for-creating-a-custom-resolution-for-sunshine-game-streaming)
+
+## Щось пішло не так. Що робити?
+
+<hr />
+
+### Чи підключено й увімкнено дисплей? (помилка 503)
+
+Зазвичай це означає, що виконуваний файл Sunshine не може захопити екран.
+
+<Tabs syncKey="kwin_screencast">
+  <TabItem label="KWin ScreenCast">
+    У деяких версіях KDE Plasma/Sunshine дозвіл KWin ScreenCast неправильно налаштовано для протоколу `zkde_screencast_unstable_v1`. Тимчасово це можна виправити змінною середовища `KWIN_WAYLAND_NO_PERMISSION_CHECKS=1`. Її можна задати автоматично в [Bazzite Portal](/Installing_and_Managing_Software/Bazzite_Portal/) → Install Applications → Setup Virtual Monitor → Fix Error 503 або вручну в одному з цих трьох місць:
+
+    - Конфігурація для всієї системи: `/etc/environment.d/`
+    - Конфігурація користувача: `~/.config/environment.d/` (сюди її записує Bazzite Portal)
+    - Конфігурація лише для KDE Plasma: `~/.config/plasma-workspace/env/kwin_vars.sh`
+
+<Aside type="note">
+
+Також можна явно дозволити параметр `Remote control` у KDE Settings 🡒 Application Permissions 🡒 Sunshine.
+
+
+
+
+</Aside>
+  </TabItem>
+
+
+<TabItem label="Kernel Mode Setting">
+
+<Aside type="caution">
+
+Захоплення через Kernel Mode Setting **не** працює у версії Sunshine у форматі Flatpak через ізоляцію (пісочницю) Flatpak.
+
+
+
+
+</Aside>
+</TabItem>
+</Tabs>
+
+Якщо Sunshine встановлено через Brew, це зазвичай означає, що виконуваний файл Sunshine не має дозволу на захоплення екрана через Kernel Mode Setting. Щоб це виправити, оновіть Sunshine через Bazzite Portal або вручну запустіть скрипт після встановлення `/usr/libexec/sunshine-postinst`.
+
+<Tabs>
+<TabItem label="XDG Portal">
+  Спробуйте скинути й знову надати дозволи на захоплення екрана. Має один раз з'явитися вікно XDG Desktop Portal із запитом дозволу на віддалений робочий стіл.
+</TabItem>
+
+<TabItem label="Інші способи захоплення">
+
+<Aside type="caution" title={"Захоплення через X11 не підтримується. Тепер захоплення екрана виконує композитор вашого робочого середовища (KWin або Mutter) або Kernel Mode Setting."}>
+
+
+
+
+</Aside>
+</TabItem>
+</Tabs>
+
+- Bazzite не підтримує X11.
+- NvFBC — параметр лише для X11, тому Bazzite його теж не підтримує.
+- wlroots використовує окремий протокол для композиторів на основі wlroots, які зазвичай є тайловими віконними менеджерами. Bazzite не має образів із такими композиторами, тож цей параметр може знадобитися лише у власних образах із ними.
+
+<hr />
+
+### Error: Couldn't import RGB Image: 00003009 (error -1)
+
+Під час перевірки `systemctl --user status homebrew.sunshine*` ви бачите помилку `Error: Couldn't import RGB Image: 00003009`, а у вашій системі відеокарта Nvidia.
+Імовірно, це пов'язано з тим, як Sunshine/CUDA запаковано в Homebrew. Можливі рішення:
+
+- Оновіть Bazzite і перевстановіть Sunshine у форматі Flatpak через Bazzite Portal.
+- Використовуйте **захоплення через XDG Portal** і спробуйте різні кодувальники.
+- Якщо можливо, вручну вкажіть відеокарту для захоплення.
+- Встановіть бета-версію Sunshine альтернативним способом.
+
+<Aside type="note" title={"Якщо знайдете рішення, допоможіть Sunshine це виправити — повідомте про нього розробникам Sunshine!"}>
+
+
+
+</Aside>
+
+<hr />
+
+### Крок \`brew link\` не завершився успішно
+
+Це відома проблема Homebrew у системах, де домашній каталог є символічним посиланням.
+
+<Aside type="note" title={"Спробуйте новий стабільний або бета-пакет Sunshine у форматі Flatpak: оновіть Bazzite і перевстановіть Sunshine через Bazzite Portal."}>
+
+
+
+</Aside>
+
+![Помилка brew link|400x200](/img/brew-link-fail.png)
+Щоб це виправити, вручну створіть каталог для **Target**, на який скаржиться brew, або виконайте таку команду:
+`mkdir -p /home/linuxbrew/.linuxbrew/Cellar/xkeyboard-config/2.47/share/xkeyboard-config-2`
+Також може допомогти від'єднання й повторне під'єднання пакета:
+`brew unlink xkeyboard-config; brew link --overwrite xkeyboard-config`
+
+Якщо виникнуть інші проблеми, звертайтеся на [Discord-сервер Bazzite](/community)!
