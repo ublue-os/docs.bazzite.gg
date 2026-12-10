@@ -6,11 +6,11 @@ import { TabItem, Tabs, Aside } from '@astrojs/starlight/components';
 
 ## Зміст
 
-- [Дисплей і графіка](#1-display-and-graphics)
-- [Контролери та ігрове введення](#2-controllers-and-gaming-inputs)
-- [Мережа і Wi-Fi](#3-network-and-wi-fi)
-- [Робоче середовище і налаштування системи](#4-desktop-environment-and-system-configuration)
-- [Застосунки та програмне забезпечення](#5-application-and-software)
+- [Дисплей і графіка](#1-дисплей-і-графіка)
+- [Контролери та ігрове введення](#2-контролери-та-ігрове-введення)
+- [Мережа і Wi-Fi](#3-мережа-і-wi-fi)
+- [Робоче середовище і налаштування системи](#4-робоче-середовище-і-налаштування-системи)
+- [Застосунки та програмне забезпечення](#5-застосунки-та-програмне-забезпечення)
 
 ***
 
@@ -169,7 +169,7 @@ import { TabItem, Tabs, Aside } from '@astrojs/starlight/components';
 
 Функція енергозбереження Wi-Fi у Linux на деяких пристроях може працювати погано. Якщо у Windows цієї проблеми немає, спробуйте рішення нижче.
 
-> Для пристроїв з образом `-deck` дотримуйтеся [цих інструкцій](/Handheld_and_HTPC_edition/quirks#wi-fi-is-slow-wi-fi-lag-spikes).
+> Для пристроїв з образом `-deck` дотримуйтеся [цих інструкцій](/Handheld_and_HTPC_edition/quirks#wi-fi-is-slow--wi-fi-lag-spikes).
 
 Відкрийте термінал і виконайте `ip link show`. Команда покаже всі мережеві пристрої, і результат має виглядати приблизно так:
 
@@ -241,7 +241,7 @@ systemctl restart NetworkManager
 
 <Aside type="caution">
 
-Нижче описано проблеми, характерні для [`iwd`](https://wiki.archlinux.org/title/Iwd). Наполегливо радимо [змінити бекенд Wi-Fi](#switching-wi-fi-backends) на [`wpa_supplicant`](https://wiki.archlinux.org/title/Wpa_supplicant), бо Intel більше не підтримує проєкт [`iwd`](https://wiki.archlinux.org/title/Iwd).
+Нижче описано проблеми, характерні для [`iwd`](https://wiki.archlinux.org/title/Iwd). Наполегливо радимо [змінити бекенд Wi-Fi](#зміна-бекенду-wi-fi) на [`wpa_supplicant`](https://wiki.archlinux.org/title/Wpa_supplicant), бо Intel більше не підтримує проєкт [`iwd`](https://wiki.archlinux.org/title/Iwd).
 
 
 
@@ -333,7 +333,7 @@ nmcli connection modify eduroam 802-1x.phase1-auth-flags 32
 
 <Aside type="caution">
 
-Ця проблема характерна для [`iwd`](https://wiki.archlinux.org/title/Iwd). Наполегливо радимо [змінити бекенд Wi-Fi](#switching-wi-fi-backends) на [`wpa_supplicant`](https://wiki.archlinux.org/title/Wpa_supplicant), бо Intel більше не підтримує проєкт [`iwd`](https://wiki.archlinux.org/title/Iwd).
+Ця проблема характерна для [`iwd`](https://wiki.archlinux.org/title/Iwd). Наполегливо радимо [змінити бекенд Wi-Fi](#зміна-бекенду-wi-fi) на [`wpa_supplicant`](https://wiki.archlinux.org/title/Wpa_supplicant), бо Intel більше не підтримує проєкт [`iwd`](https://wiki.archlinux.org/title/Iwd).
 
 
 
@@ -458,7 +458,7 @@ ujust _toggle-gigabyte-wake-fix
 
 Ігровий режим Steam підтримується не на всіх відеокартах, тож посібник нижче допоможе налаштувати схожий досвід на настільному образі Bazzite.
 
-[Увімкніть автоматичний вхід](#setting-bazzites-desktop-editions-to-automatically-login) і налаштуйте Steam так, щоб він автоматично запускався в режимі Big Picture. Так ви отримаєте зручний досвід для гри з дивана.
+[Увімкніть автоматичний вхід](#автоматичний-вхід-у-настільних-версіях-bazzite) і налаштуйте Steam так, щоб він автоматично запускався в режимі Big Picture. Так ви отримаєте зручний досвід для гри з дивана.
 
 Є відеопосібник для образу Bazzite з GNOME і відеокартою Nvidia (знятий ще до того, як ігровий режим Steam запрацював на обладнанні Nvidia, але ідея та сама):
 
