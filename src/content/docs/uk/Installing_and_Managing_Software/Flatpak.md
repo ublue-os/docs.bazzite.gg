@@ -6,7 +6,7 @@ title: Магазин застосунків Bazaar
 
 ## Призначення
 
-Bazaar — **основний спосіб встановлювати застосунки в Bazzite** _(окрім невеликого набору програм, доступних у [Bazzite Portal](/Installing_and_Managing_Software/Bazzite_Portal) або як [команда `ujust`](/Installing_and_Managing_Software/ujust))_. Коли це можливо, більшість програм рекомендуємо встановлювати саме з Bazaar, а не в інших форматах. Bazaar — це графічний інтерфейс для [Flatpak](https://flatpak.org/)-застосунків з [Flathub](https://flathub.org/).
+Bazaar — **основний спосіб встановлювати застосунки в Bazzite** _(окрім невеликого набору програм, доступних у [Bazzite Portal](/uk/Installing_and_Managing_Software/Bazzite_Portal) або як [команда `ujust`](/uk/Installing_and_Managing_Software/ujust))_. Коли це можливо, більшість програм рекомендуємо встановлювати саме з Bazaar, а не в інших форматах. Bazaar — це графічний інтерфейс для [Flatpak](https://flatpak.org/)-застосунків з [Flathub](https://flathub.org/).
 
 ## Що таке Flatpak?
 

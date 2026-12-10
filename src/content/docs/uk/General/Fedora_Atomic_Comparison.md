@@ -21,8 +21,8 @@ Bazzite — власний образ [**Fedora Kinoite (образи з KDE Pla
 
 ### Простота використання
 
-- Часто використовувані інструменти й ярлики, які супровідники та учасники проєкту зібрали у зручному інтерфейсі [Bazzite Portal](/Installing_and_Managing_Software/Bazzite_Portal) і скриптах [**`ujust`**](/Installing_and_Managing_Software/ujust).
-- Ігровий режим Steam налаштовано одразу, і він запускається автоматично на [**образах Bazzite-Deck**](/Handheld_and_HTPC_edition/Steam_Gaming_Mode), призначених для портативних пристроїв і гри з дивана.
+- Часто використовувані інструменти й ярлики, які супровідники та учасники проєкту зібрали у зручному інтерфейсі [Bazzite Portal](/uk/Installing_and_Managing_Software/Bazzite_Portal) і скриптах [**`ujust`**](/uk/Installing_and_Managing_Software/ujust).
+- Ігровий режим Steam налаштовано одразу, і він запускається автоматично на [**образах Bazzite-Deck**](/uk/Handheld_and_HTPC_edition/Steam_Gaming_Mode), призначених для портативних пристроїв і гри з дивана.
 
 ### Створено з думкою про розробників
 
@@ -32,7 +32,7 @@ Bazzite — власний образ [**Fedora Kinoite (образи з KDE Pla
 
 ### Додаткові переваги
 
-- Підтримка Android-застосунків через [**Waydroid**](/Installing_and_Managing_Software/Waydroid_Setup_Guide).
+- Підтримка Android-застосунків через [**Waydroid**](/uk/Installing_and_Managing_Software/Waydroid_Setup_Guide).
 - Firefox більше не входить до образу, замість нього використовується версія з Flatpak.
   - Тепер Firefox можна видалити, бо він не є частиною образу
   - Також він може швидше отримувати оновлення, бо не залежить від оновлень системи.

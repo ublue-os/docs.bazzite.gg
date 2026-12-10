@@ -16,7 +16,7 @@ title: Steam Deck
 
 ### Чому Bazzite, а не SteamOS?
 
-> Див. [**порівняння зі SteamOS**](/General/SteamOS_Comparison).
+> Див. [**порівняння зі SteamOS**](/uk/General/SteamOS_Comparison).
 
 ***
 
