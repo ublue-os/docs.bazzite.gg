@@ -14,6 +14,7 @@ title: Додаткові посібники
 - [**Скидання забутого пароля користувача**](/Advanced/Reset_Forgotten_User_Password)
 - [**Swap для додаткової пам'яті або гібернації**](/Advanced/swapfile)
 - [**Докладний журнал під час завантаження**](/Advanced/plymouth_init)
+- [**Налаштування Punktfunk у Bazzite**](/Advanced/Punktfunk)
 - [**Налаштування Sunshine у Bazzite**](/Advanced/sunshine)
 - [**Увімкнення TRIM на дисках із шифруванням LUKS**](/Advanced/trim-on-luks)
 - [**Як змінити initramfs і dracut**](/Advanced/dracut-and-initramfs)

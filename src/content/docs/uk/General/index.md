@@ -2,6 +2,7 @@
 title: Загальні посібники
 ---
 
+- [**Чому варто обрати Bazzite?**](/General/why-choose-bazzite)
 - [**Словник і терміни**](/General/terms)
 - [**Порівняння Bazzite і Fedora Atomic Desktop**](/General/Fedora_Atomic_Comparison)
 - [**Порівняння зі SteamOS**](/General/SteamOS_Comparison)
