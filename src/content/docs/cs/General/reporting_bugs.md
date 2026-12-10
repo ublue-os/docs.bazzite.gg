@@ -10,9 +10,9 @@ Nahlaste chyby zaznamenané s Bazzite v našem [**sledovači problémů**](https
 
 ## **Návod k šabloně vydání Bazzite**
 
-![Hlášení o chybě|690x174](/img/Hlášení_chyby.png)
+![Hlášení o chybě|690x174](/img/Bug_report.png)
 
-!\[Šablona|690x436]\(../img/Šablona_hlášení chyb.png)
+![Šablona|690x436](/img/Bug_report_template.png)
 
 ## Před nahlášením aktualizujte Bazzite
 
