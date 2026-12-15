@@ -33,7 +33,7 @@
     "unist-util-visit": "^5.1.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@astrojs/check": "0.9.12",
     "typescript": "6.0.3"
   }
