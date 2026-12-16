@@ -6,7 +6,7 @@ import { TabItem, Tabs, Aside } from '@astrojs/starlight/components';
 
 ## Legacy ISOs Only
 
-This guide is only for the legacy ISOs which are still supported at this time due to the new installer not supporting manual partitioning and some small bugs that are still present in the new installer.
+This guide is only for the legacy ISOs, which are still supported at this time due to some small bugs that are still present in the new installer. For manual partitioning with the live ISO, follow the [**manual partitioning guide**](/General/Installation_Guide/manual_partitioning).
 
 ## System Requirements
 
@@ -211,6 +211,12 @@ If you install Windows after Bazzite, you can restore Bazzite's bootloader with 
 Bazzite only supports the BTRFS filesystem for `/`.
 
 
+
+</Aside>
+
+<Aside type="note" title="Missing EFI System Partition option">
+
+If Blivet-GUI doesn't offer **EFI System Partition** (or vfat) as a format, this is an upstream bug ([blivet-gui#563](https://github.com/storaged-project/blivet-gui/issues/563)). Use the **Custom** option instead of **Advanced Custom (Blivet-GUI)**, or use the live ISO with the [**manual partitioning guide**](/General/Installation_Guide/manual_partitioning).
 
 </Aside>
 

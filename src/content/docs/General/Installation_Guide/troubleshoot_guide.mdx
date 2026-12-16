@@ -46,8 +46,7 @@ The "code 1" error is a generic error code that appears during installation when
   - **Fix 2:** Manually remove the existing Linux from the EFI:  [Please see below for instructions.](#how-to-remove-an-orphaned-copy-of-grub)
   - **Fix 3:** Delete the existing EFI partition on the drive: If you are NOT planning on dual-booting, use GParted or Disks to remove the existing EFI.
     - **Warning:** This is **irreversible** and will remove every other operating system on the drive, **including Windows**
-  - **Fix 4:** Create a new EFI partition: You can use manual partitioning as described in the [Manual Partitioning Guide](/General/Installation_Guide/manual_partitioning) to create a new EFI partition alongside the existing one to accomplish this.
-    - Warning: some BIOSes cannot handle a second EFI partition on the drive.
+  - **Fix 4:** Create a new EFI partition: Currently this doesn't work. The installer still puts the bootloader on the first EFI partition of the drive ([bootc#1929](https://github.com/bootc-dev/bootc/issues/1929)). Use Fix 1, 2 or 3 instead.
 - **Incorrect Filesystem:** Using the EXT4 or any other filesystem type for the root partition will cause this error. You must use BTRFS for the root partition.
 - **Corrupted ISO Image:** Ensure the ISO image isn't corrupted by calculating the checksums.
 - **Overheating USB Flash Drive:** Use a USB 3.0 or better flash drive and plug it into a USB 3.0 or better port to avoid overheating.

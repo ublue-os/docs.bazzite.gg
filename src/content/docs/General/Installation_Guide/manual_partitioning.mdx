@@ -1,83 +1,83 @@
 ---
 title: Manual Partitioning
-tags:
-  -  Obsolete
-search:
-  exclude: true
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-<Aside type="note">
-
-This installation guide is for the **legacy ISO** and an updated guide for the new ISOs will be coming soon.
-
-
-</Aside>
-
-<Aside type="caution" title={"Only users who are dual booting on the same drive should use these instructions. Automatic partitioning is preferred in other cases."}>
-
-
-
-</Aside>
-
 <Aside type="caution">
 
-Bazzite only supports the BTRFS filesystem for `/`
-
-
+Use this guide only if you dual boot on the same drive. In other cases, use automatic partitioning. Bazzite only supports the BTRFS filesystem for `/`.
 
 </Aside>
+
+This guide is for the live ISO installer. For the legacy ISO, follow the [**legacy ISO installation guide**](/General/Installation_Guide/legacy-install).
+
+## Before You Start
+
+- Make free space on the drive for Bazzite first, for example by shrinking the Windows partition in Windows Disk Management. See the [**Dual Boot Setup Guide**](/General/Installation_Guide/dual_boot_setup_guide) for the steps in Windows.
+- Turn off **Fast Startup** in Windows (Control Panel > Power Options > Choose what the power buttons do). With Fast Startup, Windows doesn't fully shut down and can damage the EFI system partition or other shared partitions.
+- Back up your data, and turn off **BitLocker** in Windows (or at least save your recovery key). Otherwise Windows may ask for the recovery key after Bazzite is installed or when you start Windows from the GRUB menu.
+- Bazzite uses the existing Windows EFI system partition, like automatic partitioning does. The installer adds Bazzite's boot files to it and keeps the Windows Boot Manager (`EFI/Microsoft`). If you want a separate EFI system partition, install Bazzite on a separate drive.
 
 ## Manual Partitioning Instructions
 
-If you need a tutorial video for manual partitioning, watch this [tutorial at timestamp 9:10](https://www.youtube.com/watch?v=JxPsKhJGTrs\&t=550s).
+<Aside type="caution">
 
-1. Select Installation Destination
-2. Select `Advanced Custom(Blivet-GUI)` under Storage Configuration.
-   ![Selecting manual partitioning](/img/select_manual_partitioning.png)
-3. Create the following partitions and devices:
+Changes made in the storage editor are applied to the drive immediately. There is no undo.
 
-- **/boot/efi**
-  ![EFI partition](/img/efi_partition.png)
-  ```
-  mount point: /boot/efi
-  format:      EFI system partition
-  size:        300MB
-  ```
-- **/boot**
-  ![boot partition](/img/boot_partition.png)
-  ```
-  mount point: /boot
-  format:      ext4
-  size:        2GB
-  ```
-- **btrfs partition**
-  ![btrfs partition](/img/btrfs_partition.png)
-  ```
-  mount point:
-  format: btrfs
-  size: [max]
-  ```
-- **/**
-  ![/ subvolume](/img/root_subvolume.png)
-  ```
-  mount point: /
-  format:      btrfs (subvolume)
-  ```
-- **/var**
-  ![/var subvolume](/img/var_subvolume.png)
-  ```
-  mount point: /var
-  format:      btrfs (subvolume)
-  ```
-- **/var/home**
-  ![/var/home subvolume](/img/var_home_subvolume.png)
-  ```
-  mount point: /var/home
-  format:      btrfs (subvolume)
-  ```
+Don't delete or format the Windows partitions: the NTFS partitions and the small unformatted one next to them. Only use the free space you made for Bazzite.
 
-4. Select Done
-5. Select Accept Changes
-6. Continue with the installation.
+</Aside>
+
+1. Start the installer and continue to **Installation method**.
+2. Select the link **If none of the options above apply, use the storage editor to create a custom partitioning before proceeding** at the bottom of the page, then select **Launch storage editor**.
+   ![Installation method|1600x902, 60%](/img/live-installer-manual-method.png)
+3. Set up the following partitions and devices, in this order. The BTRFS partition uses all the remaining space, so create it last.
+   To create a partition, open the menu (**⋮**) of the free space you made in Windows. If you see more than one **Free space** row, pick the large one.
+   - **/boot/efi**
+     Open the menu of the existing EFI system partition, select **Edit mount point** and enter `/boot/efi`. Don't format it.
+     Don't create a second EFI system partition on the same drive. Currently, the installer puts the bootloader on the first EFI system partition of the drive, so a second one stays empty.
+     If the drive has no EFI system partition yet, create one with **Create partition** in the menu of the free space:
+     ```
+     type:        EFI system partition
+     mount point: /boot/efi
+     size:        1GB
+     ```
+   - **/boot**
+     Select **Create partition** in the menu of the free space:
+     ```
+     type:        EXT4
+     mount point: /boot
+     size:        2GB
+     ```
+   - **BTRFS partition**
+     Select **Create partition** in the menu of the free space. Leave the mount point empty and keep the size at the maximum:
+     ```
+     type:        BTRFS
+     mount point:
+     size:        [max]
+     ```
+   - **Subvolumes**
+     A subvolume is a folder inside the BTRFS partition that works like a separate partition.
+     Open the menu of the **top-level** subvolume of the new BTRFS partition and select **Create subvolume**. Do this three times:
+     ```
+     name: root   mount point: /
+     name: home   mount point: /home
+     name: var    mount point: /var
+     ```
+4. Check that your layout looks like this, then select **Return to installation**. The installer should show **Detected valid storage layout**. Select **Continue**.
+   ![Finished layout in the storage editor|1600x902, 60%](/img/live-installer-manual-layout.png)
+5. **Use configured storage** is now selected under Installation method. Continue with the installation.
+   ![Use configured storage|1600x902, 60%](/img/live-installer-manual-configured.png)
+6. If you dual boot with Windows, reboot into Bazzite after the installation and run `ujust regenerate-grub` in the terminal to add Windows to the GRUB menu.
+
+## Troubleshooting
+
+- **"Storage requirements not met" when returning to the installation**
+  If the message says that the EFI System Partition must be mounted on `/boot/efi`, open the menu of the EFI system partition, select **Edit mount point** and enter `/boot/efi`.
+- **The installation fails with an `e2label` error**
+  The separate `/boot` partition is missing. It is required, even though the installer only lists it as recommended.
+- **"You must create a new file system on the root device"**
+  The subvolumes were created in an earlier installer session. Delete them and create them again before you install.
+- **Warning that `/boot/efi` is less than 500 MiB**
+  Existing Windows EFI partitions are often smaller. You can continue.
