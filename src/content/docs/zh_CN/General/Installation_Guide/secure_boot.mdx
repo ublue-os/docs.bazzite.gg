@@ -1,0 +1,90 @@
+---
+title: Secure Boot Guide
+tags:
+  -  QR
+search:
+  exclude: true
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## 什么是安全启动？
+
+安全启动（Secure Boot）通过验证引导程序以及启动流程中后续组件的签名，来保证启动的系统没有被篡改。许多反作弊程序通常依赖该功能。绝大多数硬件默认配置了对微软密钥的信任，而 Bazzite 使用的 Universal Blue 的密钥则没有，因此需要手动导入。
+
+相关术语：
+
+- MOK （Machine Owner Key）：在系统自带的密钥的基础上，用户额外配置信任的密钥。Universal Blue 的密钥通常配置为 MOK。
+- MokManager：引导环境下负责管理 MOK 的程序。之后提到的操作对应的界面就由该工具提供。
+- Shim：引导过程中的跳板工具，负责验证由 MOK 提供的签名。该组件有微软的签名，因此在系统上通常不需要额外配置就能运行。
+
+## 安全启动重要提醒
+
+- 出于安全考虑，输入密码时不会在屏幕上有任何反馈，包括星号。
+- 如果禁用了安全启动之后进行 BIOS 更新，则安全启动可能会自行启用。此时必须走**方法 B** 来修复问题。
+- Steam Deck 默认不启用安全启动，也不自带安全启动需要的密钥，因此不建议在 Steam Deck 上启用安全启动。
+
+## 错误信息（**密钥没有正确导入**时）
+
+```
+error: ../../grub-core/kern/efi/sb.c:182:bad shim signature.
+error: ../../grub-core/loader/1389/efi/linux.c:256:you need to load the kernel first.
+
+Press any key to continue...
+```
+
+如果碰到这一情况，请按**方法 B** 进行修复。
+
+### **方法 A** - 安装时配置
+
+![Secure Boot 管理: Continue boot / Enroll MOK / Enroll key from disk / Enroll hash from disk](/img/Secure_Boot.png "Secure Boot")
+
+<Aside type="note">
+
+如果你在安装时没有启用安全启动但之后启用，则在下一次系统启动时也会进入该界面。
+
+
+</Aside>
+
+退出 Bazzite 的安装程序之后，应该会出现一个蓝色的屏幕，提供导入密钥的选项。
+
+如果你启用了安全启动，则选择`Enroll MOK`。如果提示输入密码，则输入：
+
+```command
+universalblue
+```
+
+如果你没有启用安全启动或硬件不支持，则选择`Continue boot`。
+
+## **方法 B** - 安装后配置
+
+该方法需要**在 BIOS 中禁用安全启动**，**密钥导入完成后**可以重新启用。
+
+在已经安装完成的 Bazzite 系统下，运行：
+
+```
+ujust enroll-secure-boot-key
+```
+
+如果要求输入密码，则输入：
+
+```command
+universalblue
+```
+
+**现在可以在 BIOS 下重新启用安全启动。**
+如果硬件支持，用以下命令直接重新启动到 BIOS 菜单：
+
+```command
+ujust bios
+```
+
+## 重新启动并完成密钥导入
+
+1.  选择 **Enroll MOK**.
+2.  如果要求输入密码，则输入：
+    ```command
+    universalblue
+    ```
+
+再次重启之后，安全启动应该就能正常运作。
