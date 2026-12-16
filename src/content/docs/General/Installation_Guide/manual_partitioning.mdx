@@ -16,6 +16,7 @@ This guide is for the live ISO installer. For the legacy ISO, follow the [**lega
 
 - Make free space on the drive for Bazzite first, for example by shrinking the Windows partition in Windows Disk Management. See the [**Dual Boot Setup Guide**](/General/Installation_Guide/dual_boot_setup_guide) for the steps in Windows.
 - Turn off **Fast Startup** in Windows (Control Panel > Power Options > Choose what the power buttons do). With Fast Startup, Windows doesn't fully shut down and can damage the EFI system partition or other shared partitions.
+- Back up your data, and turn off **BitLocker** in Windows (or at least save your recovery key). Otherwise Windows may ask for the recovery key after Bazzite is installed or when you start Windows from the GRUB menu.
 - Bazzite uses the existing Windows EFI system partition, like automatic partitioning does. The installer adds Bazzite's boot files to it and keeps the Windows Boot Manager (`EFI/Microsoft`). If you want a separate EFI system partition, install Bazzite on a separate drive.
 
 ## Manual Partitioning Instructions
