@@ -162,10 +162,12 @@ a {
 }
 
 /*
- * Splash home page has no sidebar, so Starlight caps content at 67.5rem.
- * Widen it so the card grid has room; :root raises specificity above
- * Page.astro's inline html:not([data-has-sidebar]) rule.
+ * The splash layout and pages using the home card grid need more room than
+ * Starlight's default 45rem documentation width.
  */
+body:has(.sl-card-grid) {
+  --sl-content-width: 80rem;
+}
 
 /*
  * Article images are capped at 85% of
