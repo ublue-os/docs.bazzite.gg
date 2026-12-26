@@ -162,10 +162,10 @@ a {
 }
 
 /*
- * The splash layout and pages using the home card grid need more room than
- * Starlight's default 45rem documentation width.
+ * The home card grid needs more room than Starlight's default 45rem
+ * documentation width.
  */
-body:has(.sl-card-grid) {
+body:has(.home-card-grid) {
   --sl-content-width: 80rem;
 }
 
