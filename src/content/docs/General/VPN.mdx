@@ -13,21 +13,17 @@ VPN clients are not generally offered on the Bazaar app store, as the Flatpak sa
 
 ## Tailscale
 
-1. Enable and start the Tailscale service:
-   ```bash
-   ujust tailscale enable
-   ```
-2. Authenticate and connect the machine:
+[Tailscale](https://tailscale.com) is included by default for desktop and development use cases. The [Tailscale CLI](https://tailscale.com/docs/reference/tailscale-cli) and `tailscaled.service` are preinstalled in Bazzite. Use **Enable Tailscale** in **Bazzite Portal**, or run `ujust tailscale enable`, to enable and start the service. This does not authenticate the machine or connect it to a tailnet. To do so, you must:
+
+1. Authenticate and connect the machine:
    ```bash
    sudo tailscale up
    ```
    Open the URL printed in the terminal and approve the sign-in request.
-3. Confirm that the machine is connected:
+2. Confirm that the machine is connected:
    ```bash
    tailscale status
    ```
-
-[Tailscale](https://tailscale.com) is included by default for desktop and development use cases. You can also select **Enable Tailscale** in **Bazzite Portal** to enable and start `tailscaled.service`; this does not authenticate the machine or connect it to a tailnet. On Linux, the [Tailscale CLI](https://tailscale.com/docs/reference/tailscale-cli) is the primary interface.
 
 For additional context and common usage, read this [Tailscale guide](https://blog.6nok.org/tailscale-is-pretty-useful/) and explore Tailscale's [YouTube channel](https://www.youtube.com/@Tailscale).
 
