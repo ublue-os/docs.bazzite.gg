@@ -13,12 +13,25 @@ VPN clients are not generally offered on the Bazaar app store, as the Flatpak sa
 
 ## Tailscale
 
-[Tailscale](https://tailscale.com) is included by default to provide VPN services for both desktop and development use cases. Read this [Tailscale guide](https://blog.6nok.org/tailscale-is-pretty-useful/) for common usage before proceeding.
+[Tailscale](https://tailscale.com) is included by default for desktop and development use cases. On Linux, the [Tailscale CLI](https://tailscale.com/docs/reference/tailscale-cli) is the primary interface.
+
+1. Select **Enable Tailscale** in **Bazzite Portal**, or run:
+   ```bash
+   ujust tailscale enable
+   ```
+   This enables and starts `tailscaled.service`. It does not authenticate the machine or connect it to a tailnet.
+2. Authenticate and connect the machine:
+   ```bash
+   sudo tailscale up
+   ```
+   Open the URL printed in the terminal and approve the sign-in request.
+3. Confirm that the machine is connected:
+   ```bash
+   tailscale status
+   ```
 
 - [Using Tailscale with Mullvad](https://tailscale.com/kb/1258/mullvad-exit-nodes) - Provides the best out of the box experience.
 - [Using Tailscale with Docker](https://tailscale.com/kb/1282/docker) - For development purposes.
-- The **Enable Tailscale** option in **Bazzite Portal** will remove the built in desktop integration if you prefer to use something else.
-- Tailscale's [YouTube channel](https://www.youtube.com/@Tailscale) has lots of great tips and tricks.
 - Good VPNs should provide Wireguard configuration files that can be imported directly into NetworkManager, check your VPN provider's documentation for more information.
 - Only [layer the VPN with rpm-ostree](/Installing_and_Managing_Software/rpm-ostree/) as a last resort .
 
