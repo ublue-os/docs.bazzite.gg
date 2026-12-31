@@ -323,32 +323,34 @@ Steam Gaming Mode has no official way to change the physical keyboard layout and
 
     2. Create the file under the aforementioned directory named `10-gamescope-session.conf` if it does not exist already.
 
-    3. Add the following line to the file, replacing `us` with the correct layout.
+    3. Add the following lines to the file, replacing `us` with the correct layout, and `basic` with the desired variant (e.g. `dvorak`).
        ```console
        XKB_DEFAULT_LAYOUT=us
+       XKB_DEFAULT_VARIANT=basic
        ```
 
     4. Save the file, restart, and verify that you have the correct keyboard layout.
   </TabItem>
 
   <TabItem label="Using the command line">
-    Run the following commands to create the file, replacing `us` with the correct layout.:
+    Run the following commands to create the file, replacing `us` with the correct layout, and `basic` with the desired variant (e.g. `dvorak`):
 
     ```bash
     mkdir -p ~/.config/environment.d
     echo "XKB_DEFAULT_LAYOUT=us" >> ~/.config/environment.d/10-gamescope-session.conf
+    echo "XKB_DEFAULT_VARIANT=basic" >> ~/.config/environment.d/10-gamescope-session.conf
     ```
   </TabItem>
 </Tabs>
 
 <Aside type="note">
 
-The layout name is usually a [2-letter country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements),
+The layout name is usually a [2-letter country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements), and the variant sets an [alternative layout](https://cgit.freedesktop.org/xkeyboard-config/tree/symbols) specific to the country code like `azerty` for French keyboards.
 Alternatively, you may use one of the following commands to see a list without a description:
 
 - `localectl list-x11-keymap-models`
 - `localectl list-x11-keymap-layouts`
-- `localectl list-x11-keymap-variants [layout]`
+- `localectl list-x11-keymap-variants [country code]`
 - `localectl list-x11-keymap-options`
 
 
