@@ -2,12 +2,21 @@
 title: Bazzite-DX
 ---
 
-## Bazzite Developer eXperience (DX)
+## Bazzite Developer eXperience (-dx)
 
-Bazzite Developer eXperience (DX) are a collection of specialized images targeted towards containerized development.
+Bazzite Developer eXperience (-dx) is a collection of specialized images targeted towards containerized development. DX is standard Bazzite with developer tooling built into the image, including Docker, a devcontainer-ready VS Code, Homebrew, virtualization, and ROCm support. The tools shipped in the image are updated and roll back together with the rest of the system.
 
+Bazzite-DX is not a separate installer. You rebase an existing Bazzite installation to a DX image. Please note that game development support (`bazzite-gdx`) is in development and is not yet available.
 
+>For more information, visit [dev.bazzite.gg](https://dev.bazzite.gg/).
 
 ## Installation Guide
 
-Follow the ... (https://dev.bazzite.gg/)
+Before you begin, install a regular Bazzite image that matches your hardware and update it.Do not switch between GNOME and KDE variants. Rebasing between desktop environments can break your installation and may require a full reinstall.
+
+Run the command that matches your image from the guided image picker from dev.bazzite.gg, then reboot.
+
+### Example for the AMD/Intel KDE image:
+
+```bash
+brh rebase bazzite-dx:stable
