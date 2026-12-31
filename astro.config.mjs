@@ -123,26 +123,6 @@ export default defineConfig({
               label: 'Community Resources',
               translations: { uk: 'Ресурси спільноти', 'zh-HK': '社區資源' },
             },
-            {
-              label: 'Security Policy',
-              translations: { uk: 'Політика безпеки', 'zh-HK': '安全性政策' },
-              link: 'https://github.com/ublue-os/bazzite/blob/main/SECURITY.md',
-            },
-            {
-              label: 'License',
-              translations: { uk: 'Ліцензія', 'zh-HK': '許可證(License)' },
-              link: 'https://github.com/ublue-os/bazzite/blob/main/LICENSE',
-            },
-            {
-              label: 'Press Kit',
-              translations: { uk: 'Матеріали для преси', 'zh-HK': '新聞資料包' },
-              link: 'https://github.com/ublue-os/bazzite/tree/main/press_kit',
-            },
-            {
-              slug: 'General/uninstalling-bazzite',
-              label: 'Uninstalling Bazzite',
-              translations: { uk: 'Видалення Bazzite', 'zh-HK': '卸載Bazzite' },
-            },
           ],
         },
         {
