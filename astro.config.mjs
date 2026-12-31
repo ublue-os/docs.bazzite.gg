@@ -527,11 +527,6 @@ export default defineConfig({
           slug: 'videos',
         },
         { slug: 'donations', label: 'Donate', translations: { uk: 'Підтримати', 'zh-HK': '捐款' } },
-        {
-          label: 'Download',
-          translations: { uk: 'Завантажити', 'zh-HK': '下載' },
-          link: 'https://bazzite.gg/#image-picker',
-        },
       ],
       customCss: ['./src/styles/documentation.css'],
       lastUpdated: true,
