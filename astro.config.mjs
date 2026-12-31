@@ -509,12 +509,12 @@ export default defineConfig({
         {
           label: 'Bazzite-DX',
           translations: { uk: 'Bazzite-DX', 'zh-HK': 'Bazzite-DX' },
-          link: 'https://dev.bazzite.gg',
+          slug: 'bazzite-dx'
         },
         {
           label: 'Contribute',
           translations: { uk: 'Долучитися', 'zh-HK': '合作與貢獻' },
-          link: 'https://universal-blue.org/contributing.html',
+          slug: 'contribute',
         },
         {
           slug: 'community',
@@ -524,7 +524,7 @@ export default defineConfig({
         {
           label: 'Videos',
           translations: { uk: 'Відео' },
-          link: 'https://www.youtube.com/playlist?list=PLuiT7cNvThNC956b5rtSPCjwcHe2tKBmY',
+          slug: 'videos',
         },
         { slug: 'donations', label: 'Donate', translations: { uk: 'Підтримати', 'zh-HK': '捐款' } },
         {
