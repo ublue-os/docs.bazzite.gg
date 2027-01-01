@@ -1,0 +1,21 @@
+---
+title: 高级指南
+---
+
+- [**将用户添加到组**](/zh_CN/Advanced/add-user-to-group)
+- [**自动挂载外接硬盘**](/zh_CN/Advanced/Auto-Mounting_Secondary_Drives)
+- [**使用 ScopeBuddy 配置 Gamescope**](/zh_CN/Advanced/scopebuddy)
+- [**Cardwire**](/zh_CN/Advanced/cardwire)
+- [**自定义分辨率**](/zh_CN/Advanced/custom_resolution)
+- [**Bazzite 命令行工具**](/zh_CN/Advanced/bazzite-cli)
+- [**Looking-Glass 指南**](/zh_CN/Advanced/looking-glass)
+- [**系统 Shell 配置建议**](/zh_CN/Advanced/Best_Shell_Practices)
+- [**应急模式和急救模式**](/zh_CN/Advanced/rescue-and-emergency-mode)
+- [**重置用户密码**](/zh_CN/Advanced/Reset_Forgotten_User_Password)
+- [**配置交换空间用于额外内存或休眠**](/zh_CN/Advanced/swapfile)
+- [**系统启动时显示详细日志**](/zh_CN/Advanced/plymouth_init)
+- [**Setting up Punktfunk on Bazzite**](/zh_CN/Advanced/Punktfunk)
+- [**在 Bazzite 上配置 Sunshine**](/zh_CN/Advanced/sunshine)
+- [**在 LUKS 加密的分区上启用 TRIM**](/zh_CN/Advanced/trim-on-luks)
+- [**在 Bazzite 中配置 modprobe**](/zh_CN/Advanced/dracut-and-initramfs)
+- [**基于 Bazzite 的自定义镜像**](/zh_CN/Advanced/creating_custom_image)

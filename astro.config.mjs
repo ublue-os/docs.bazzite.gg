@@ -379,17 +379,17 @@ export default defineConfig({
         },
         {
           label: 'Advanced',
-          translations: { uk: 'Додатково', 'zh-HK': '進階指南' },
+          translations: { uk: 'Додатково', 'zh-CN': '高级指南', 'zh-HK': '進階指南' },
           items: [
             {
               slug: 'Advanced',
               label: 'Advanced Guides',
-              translations: { uk: 'Додаткові посібники', 'zh-HK': '目錄' },
+              translations: { uk: 'Додаткові посібники', 'zh-CN': '目录', 'zh-HK': '目錄' },
             },
             {
               slug: 'Advanced/add-user-to-group',
               label: 'Adding User to a Group',
-              translations: { uk: 'Додавання користувача до групи', 'zh-HK': '添加用戶至組別' },
+              translations: { uk: 'Додавання користувача до групи', 'zh-CN': '将用户添加到组', 'zh-HK': '添加用戶至組別' },
             },
             {
               slug: 'Advanced/Auto-Mounting_Secondary_Drives',
@@ -449,7 +449,7 @@ export default defineConfig({
             {
               slug: 'Advanced/Reset_Forgotten_User_Password',
               label: 'Reset Forgotten User Password',
-              translations: { uk: 'Скидання забутого пароля користувача', 'zh-HK': '重置用戶密碼' },
+              translations: { uk: 'Скидання забутого пароля користувача', 'zh-CN': '重置用户密码', 'zh-HK': '重置用戶密碼' },
             },
             {
               slug: 'Advanced/swapfile',
@@ -464,6 +464,7 @@ export default defineConfig({
               label: 'Show Detailed Init Logs During Boot',
               translations: {
                 uk: 'Докладний журнал під час завантаження',
+                'zh-CN': '系统启动时显示详细日志',
                 'zh-HK': '系統啟動時顯示日誌輸出',
               },
             },
@@ -485,6 +486,7 @@ export default defineConfig({
               label: 'Enabling TRIM on LUKS-Encrypted Drives',
               translations: {
                 uk: 'Увімкнення TRIM на дисках із шифруванням LUKS',
+                'zh-CN': '在 LUKS 加密的分区上启用 TRIM',
                 'zh-HK': 'Enabling TRIM on LUKS-Encrypted Drives',
               },
             },
@@ -513,23 +515,23 @@ export default defineConfig({
         },
         {
           label: 'Contribute',
-          translations: { uk: 'Долучитися', 'zh-HK': '合作與貢獻' },
+          translations: { uk: 'Долучитися', 'zh-CN': '合作与贡献', 'zh-HK': '合作與貢獻' },
           link: 'https://universal-blue.org/contributing.html',
         },
         {
           slug: 'community',
           label: 'Community',
-          translations: { uk: 'Спільнота', 'zh-HK': '社群' },
+          translations: { uk: 'Спільнота', 'zh-CN': '社区', 'zh-HK': '社群' },
         },
         {
           label: 'Videos',
-          translations: { uk: 'Відео' },
+          translations: { uk: 'Відео', 'zh-CN': '视频指南' },
           link: 'https://www.youtube.com/playlist?list=PLuiT7cNvThNC956b5rtSPCjwcHe2tKBmY',
         },
-        { slug: 'donations', label: 'Donate', translations: { uk: 'Підтримати', 'zh-HK': '捐款' } },
+        { slug: 'donations', label: 'Donate', translations: { uk: 'Підтримати', 'zh-CN': '赞助', 'zh-HK': '捐款' } },
         {
           label: 'Download',
-          translations: { uk: 'Завантажити', 'zh-HK': '下載' },
+          translations: { uk: 'Завантажити', 'zh-CN': '下载', 'zh-HK': '下載' },
           link: 'https://bazzite.gg/#image-picker',
         },
       ],
@@ -540,6 +542,7 @@ export default defineConfig({
         fr: { label: 'French', lang: 'fr' },
         cs: { label: 'Čeština', lang: 'cs' },
         uk: { label: 'Українська', lang: 'uk' },
+        zh_CN: { label: '中文（中国）', lang: 'zh-CN' },
         zh_HK: { label: '中文（香港）', lang: 'zh-HK' },
         root: { label: 'English', lang: 'en' },
       },
@@ -547,7 +550,7 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: 'root',
-        locales: { fr: 'fr', cs: 'cs', uk: 'uk', zh_HK: 'zh-HK', root: 'en' },
+        locales: { fr: 'fr', cs: 'cs', uk: 'uk', zh_CN: 'zh-CN', zh_HK: 'zh-HK', root: 'en' },
       },
     }),
   ],
