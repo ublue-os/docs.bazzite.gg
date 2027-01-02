@@ -123,26 +123,6 @@ export default defineConfig({
               label: 'Community Resources',
               translations: { uk: 'Ресурси спільноти', 'zh-HK': '社區資源' },
             },
-            {
-              label: 'Security Policy',
-              translations: { uk: 'Політика безпеки', 'zh-HK': '安全性政策' },
-              link: 'https://github.com/ublue-os/bazzite/blob/main/SECURITY.md',
-            },
-            {
-              label: 'License',
-              translations: { uk: 'Ліцензія', 'zh-HK': '許可證(License)' },
-              link: 'https://github.com/ublue-os/bazzite/blob/main/LICENSE',
-            },
-            {
-              label: 'Press Kit',
-              translations: { uk: 'Матеріали для преси', 'zh-HK': '新聞資料包' },
-              link: 'https://github.com/ublue-os/bazzite/tree/main/press_kit',
-            },
-            {
-              slug: 'General/uninstalling-bazzite',
-              label: 'Uninstalling Bazzite',
-              translations: { uk: 'Видалення Bazzite', 'zh-HK': '卸載Bazzite' },
-            },
           ],
         },
         {
@@ -509,12 +489,12 @@ export default defineConfig({
         {
           label: 'Bazzite-DX',
           translations: { uk: 'Bazzite-DX', 'zh-HK': 'Bazzite-DX' },
-          link: 'https://dev.bazzite.gg',
+          slug: 'bazzite-dx'
         },
         {
           label: 'Contribute',
           translations: { uk: 'Долучитися', 'zh-HK': '合作與貢獻' },
-          link: 'https://universal-blue.org/contributing.html',
+          slug: 'contribute',
         },
         {
           slug: 'community',
@@ -524,14 +504,9 @@ export default defineConfig({
         {
           label: 'Videos',
           translations: { uk: 'Відео' },
-          link: 'https://www.youtube.com/playlist?list=PLuiT7cNvThNC956b5rtSPCjwcHe2tKBmY',
+          slug: 'videos',
         },
         { slug: 'donations', label: 'Donate', translations: { uk: 'Підтримати', 'zh-HK': '捐款' } },
-        {
-          label: 'Download',
-          translations: { uk: 'Завантажити', 'zh-HK': '下載' },
-          link: 'https://bazzite.gg/#image-picker',
-        },
       ],
       customCss: ['./src/styles/documentation.css'],
       lastUpdated: true,
